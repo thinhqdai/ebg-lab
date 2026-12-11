@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="band page"><div class="wrap narrow">
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  <p class="mailbox">{{ i18n "emailLabel" }}: <b>{{ .Site.Params.email }}</b></p>
+</div></section>
+{{ end }}

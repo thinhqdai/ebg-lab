@@ -1,0 +1,14 @@
+- cat: {en: Microscopy and imaging, ja: 顕微鏡・イメージング, vi: Kính hiển vi và chụp ảnh}
+  items: ["Shimadzu micro FT-IR (IRAffinity-1S + MIRacle 10 ATR; AIM-9000)", "Keyence VK laser microscope (10×–150×)", "Fluorescence microscope", "Biological microscope", "Stereo microscope (60×)"]
+- cat: {en: PCR and molecular biology, ja: PCR・分子生物学, vi: PCR và sinh học phân tử}
+  items: ["Roche LightCycler 96 real-time PCR", "Takara TP350 PCR", "Mini PCR and MiniGel set", "Gel electrophoresis system", "UV transilluminator (Maestrogen MB-21)", "NanoVue (GE HealthCare)", "Qubit fluorometer"]
+- cat: {en: Sample preparation, ja: 試料調製, vi: Chuẩn bị mẫu}
+  items: ["Quantom Tx cell counter", "Eyela FDU-2110 freeze dryer", "Bead crusher (Taitec μT-01N)", "IKA T18 homogenizer", "Ultrasonic homogenizer", "Pot mill (PTA-01)", "Kubota 5200 centrifuge", "IKA G-L and Kubota microtube centrifuges", "Vacuum filtration manifold, EZ-Fit pump set", "Mortars, sieves, soil auger and sampler set"]
+- cat: {en: Chemical analysis, ja: 化学分析, vi: Phân tích hóa học}
+  items: ["Jasco FT-IR 4200 with ATR Pro450-S", "Automatic titrator", "IDS BOD sensor (MultiLine Multi 3620 IDS)", "Orion Star A111 pH meter", "Horiba LAQUA pH/EC meter", "Electronic balances"]
+- cat: {en: Incubation and heating, ja: 培養・加熱, vi: Ủ và gia nhiệt}
+  items: ["Eyela NDS-520 and AS ONE KM-600 ovens", "Programmable furnace", "Low-temperature incubator", "Thermo Heratherm and TAITEC HB-80 incubators", "Dry bath", "Temperature-controlled shaker", "IKA RH basic 1 hotplate stirrer", "Digestion block and tubes"]
+- cat: {en: Cold storage, ja: 低温保存, vi: Bảo quản lạnh}
+  items: ["Panasonic cooler (0–4 °C)", "Nihon freezers (4 °C, −26 °C, 150 L bio-showcase)", "Panasonic ultra-low freezer (−85 °C)", "Cryogenic tanks"]
+- cat: {en: Sterile work and safety, ja: 無菌操作・安全, vi: Thao tác vô trùng và an toàn}
+  items: ["Esco AC2-4N7 biosafety cabinet", "ALP 2346A autoclave and autoclave reactors", "Clean bench (CT-900UVAX), clean box", "Dust-proof booth", "Vacuum driers, auto-dry desiccator", "Vortex-Genie 2"]

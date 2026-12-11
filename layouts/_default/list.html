@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="band page"><div class="wrap narrow">
+  <h1>{{ .Title }}</h1>
+  <ul class="news big">
+  {{ range .Pages.ByDate.Reverse }}
+    <li><time>{{ .Date.Format "2006-01-02" }}</time><div><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Summary | plainify | truncate 200 }}</p></div></li>
+  {{ end }}
+  </ul>
+</div></section>
+{{ end }}

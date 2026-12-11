@@ -1,0 +1,4 @@
+---
+title: "Equipment"
+layout: equipment
+---

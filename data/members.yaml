@@ -1,0 +1,65 @@
+# Add a member: copy one block. Write "en" only; the translate workflow fills "ja" and "vi".
+# photo: put the image in static/img/members/ and give the file name.
+- name: NGUYEN Van Thinh, Ph.D.
+  group: pi
+  photo: ""
+  role:
+    en: Assistant Professor, TSE-P, Hiroshima University (since April 2024)
+    ja: 広島大学 TSE-P 助教（2024年4月〜）
+    vi: Trợ lý Giáo sư, TSE-P, Đại học Hiroshima (từ 4/2024)
+  bio:
+    en: Studies the biogeochemical processes of contaminants, including microplastics and toxic elements, in agricultural soils and blue carbon ecosystems. M.Sc. and Ph.D. in Environmental Science, Kyushu University; formerly JSPS postdoctoral fellow and research associate at I2CNER, Kyushu University.
+    ja: 農地土壌およびブルーカーボン生態系におけるマイクロプラスチックや有害元素などの汚染物質の生物地球化学的プロセスを研究。九州大学にて環境科学の修士・博士号を取得。JSPS特別研究員、九州大学I2CNER学術研究員を経て現職。
+    vi: Nghiên cứu các quá trình hóa sinh địa của chất ô nhiễm, gồm vi nhựa và nguyên tố độc, trong đất nông nghiệp và hệ sinh thái carbon xanh. Thạc sĩ và Tiến sĩ Khoa học Môi trường, Đại học Kyushu; nguyên nghiên cứu viên sau tiến sĩ JSPS và nghiên cứu viên tại I2CNER, Đại học Kyushu.
+- name: DO Thi Hoai Thuong
+  group: student
+  role:
+    en: Ph.D. student, TSE-P (co-supervised)
+    ja: 博士課程、TSE-P（副指導）
+    vi: Nghiên cứu sinh, TSE-P (đồng hướng dẫn)
+  bio:
+    en: Background in environmental health and epidemiology. Works on the biodegradation of plastics.
+    ja: 環境保健・疫学を専門とし、プラスチックの生分解を研究。
+    vi: Nền tảng sức khỏe môi trường và dịch tễ học. Nghiên cứu phân hủy sinh học nhựa.
+- name: NGUYEN Van Thuc (Apollo)
+  group: student
+  role:
+    en: Master's student, TSE-P
+    ja: 修士課程、TSE-P
+    vi: Học viên cao học, TSE-P
+  bio:
+    en: Graduate of Ho Chi Minh City University of Technology and Engineering. Synthesises materials for environmental remediation.
+    ja: ホーチミン市工科大学卒業。環境修復材料の合成を研究。
+    vi: Tốt nghiệp Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh. Tổng hợp vật liệu xử lý môi trường.
+- name: LE Ba Hoang Hiep
+  group: student
+  role:
+    en: Master's student (M1), Smart Agriculture Program (SmaSo)
+    ja: 修士課程1年、スマート農業プログラム（SmaSo）
+    vi: Học viên cao học năm 1, Chương trình Nông nghiệp Thông minh (SmaSo)
+  bio:
+    en: Graduate of VNU University of Science, Hanoi. Assesses marine biodiversity with environmental DNA (eDNA).
+    ja: ベトナム国家大学ハノイ校自然科学大学卒業。環境DNA（eDNA）による海洋生物多様性を研究。
+    vi: Tốt nghiệp Trường ĐH Khoa học Tự nhiên, ĐHQG Hà Nội. Đánh giá đa dạng sinh học biển bằng DNA môi trường (eDNA).
+- name: ZHU Jianwei
+  group: student
+  role:
+    en: Research student, Smart Agriculture Program (SmaSo)
+    ja: 研究生、スマート農業プログラム（SmaSo）
+    vi: Nghiên cứu sinh dự bị, Chương trình Nông nghiệp Thông minh (SmaSo)
+  bio:
+    en: Graduate of Nanjing Forestry University. Studies microplastics in sediments, especially in blue carbon ecosystems.
+    ja: 南京林業大学卒業。堆積物、特にブルーカーボン生態系のマイクロプラスチックを研究。
+    vi: Tốt nghiệp Đại học Lâm nghiệp Nam Kinh. Nghiên cứu vi nhựa trong trầm tích, nhất là hệ sinh thái carbon xanh.
+- name: GURUGUBELLI Prem Krithika
+  group: student
+  role:
+    en: Undergraduate (B4), IDEC 3+1 Program
+    ja: 学部4年、IDEC 3+1プログラム
+    vi: Sinh viên năm 4, Chương trình IDEC 3+1
+- name: WANG Yuanzhen (王元貞)
+  group: staff
+  role:
+    en: Secretary
+    ja: 秘書
+    vi: Thư ký

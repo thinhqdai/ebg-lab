@@ -1,0 +1,48 @@
+# On every push to main: translate new/changed English content, commit it, then build and deploy.
+name: Translate and deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Translate (EN -> JA, VI)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "No ANTHROPIC_API_KEY secret: skipping translation"; exit 0; fi
+          pip install -r scripts/requirements.txt
+          python scripts/translate.py
+      - name: Commit translations
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "translation-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content data
+            git commit -m "Auto-translate content (JA, VI)"
+            git push
+          fi
+      - uses: peaceiris/actions-hugo@v3
+        with: { hugo-version: "0.139.4", extended: true }
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: public }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

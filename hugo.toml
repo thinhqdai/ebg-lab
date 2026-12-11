@@ -1,0 +1,51 @@
+baseURL = "https://example.github.io/ebg-lab/"
+title = "EBG-Lab"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  email = "nvthinh[at]hiroshima-u.ac.jp"
+  emailUser = "nvthinh"
+  emailDomain = "hiroshima-u.ac.jp"
+
+[languages]
+  [languages.en]
+    languageName = "English"
+    languageCode = "en"
+    weight = 1
+    title = "EBG-Lab · Environmental BioGeochemistry"
+  [languages.ja]
+    languageName = "日本語"
+    languageCode = "ja"
+    weight = 2
+    title = "EBG-Lab · 環境生物地球化学研究室"
+  [languages.vi]
+    languageName = "Tiếng Việt"
+    languageCode = "vi"
+    weight = 3
+    title = "EBG-Lab · Phòng thí nghiệm Hóa sinh Địa môi trường"
+
+# Menu: names come from i18n keys, see layouts/partials/header.html
+[[params.nav]]
+  key = "research"
+  page = "/research"
+[[params.nav]]
+  key = "publications"
+  page = "/publications"
+[[params.nav]]
+  key = "members"
+  page = "/members"
+[[params.nav]]
+  key = "equipment"
+  page = "/equipment"
+[[params.nav]]
+  key = "news"
+  page = "/news"
+[[params.nav]]
+  key = "join"
+  page = "/join"
+
+[markup.goldmark.renderer]
+  unsafe = true

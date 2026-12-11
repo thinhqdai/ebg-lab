@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="band page"><div class="wrap narrow">
+  <h1>{{ .Title }}</h1>
+  {{ $prev := 0 }}
+  {{ range $i, $p := .Site.Data.publications }}
+    {{ if ne $p.year $prev }}{{ if $i }}</ol>{{ end }}<h2 class="yr">{{ $p.year }}</h2><ol class="pubs">{{ $prev = $p.year }}{{ end }}
+    {{ partial "pub.html" $p }}
+  {{ end }}</ol>
+</div></section>
+{{ end }}

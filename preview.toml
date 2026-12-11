@@ -1,0 +1,4 @@
+# Used only for the offline preview build (relative links, *.html files).
+baseURL = "/"
+relativeURLs = true
+uglyURLs = true

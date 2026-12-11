@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="band page"><div class="wrap narrow">
+  {{ if eq .Section "news" }}<time class="date">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+</div></article>
+{{ end }}

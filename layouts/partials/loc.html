@@ -1,0 +1,4 @@
+{{- /* Pick the current language from a {en,ja,vi} map; fall back to English. */ -}}
+{{- $v := .v -}}
+{{- if reflect.IsMap $v -}}{{- $v = or (index $v .lang) (index $v "en") -}}{{- end -}}
+{{- return $v -}}

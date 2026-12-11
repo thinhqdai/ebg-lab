@@ -1,0 +1,50 @@
+# Decap CMS: a web form for editing the site at https://<your-site>/admin/
+# Write English only; the GitHub Action translates to Japanese and Vietnamese after you publish.
+backend:
+  name: git-gateway        # Netlify Identity. For GitHub Pages use: name: github, repo: <owner>/<repo>
+  branch: main
+media_folder: static/img
+public_folder: /img
+collections:
+  - name: news
+    label: News
+    folder: content/news
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: en.md
+    format: frontmatter
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { name: body, label: Text, widget: markdown }
+  - name: data
+    label: Lab data
+    files:
+      - name: members
+        label: Members
+        file: data/members.yaml
+        fields:
+          - name: members
+            label: Members
+            widget: list
+            root: true
+            fields:
+              - { name: name, label: Name }
+              - { name: group, label: Group, widget: select, options: [pi, student, staff, alumni] }
+              - { name: photo, label: Photo, widget: image, required: false }
+              - { name: role, label: Role, widget: object, fields: [{ name: en, label: English }] }
+              - { name: bio, label: Bio, widget: object, required: false, fields: [{ name: en, label: English, widget: text }] }
+      - name: publications
+        label: Publications
+        file: data/publications.yaml
+        fields:
+          - name: pubs
+            label: Publications (newest first)
+            widget: list
+            root: true
+            fields:
+              - { name: year, label: Year, widget: number }
+              - { name: title, label: Title }
+              - { name: journal, label: Journal }
+              - { name: vol, label: "Volume, pages", required: false }
+              - { name: doi, label: DOI, required: false }

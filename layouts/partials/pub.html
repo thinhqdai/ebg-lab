@@ -1,0 +1,2 @@
+{{ $href := "" }}{{ with .doi }}{{ $href = print "https://doi.org/" . }}{{ end }}{{ with .url }}{{ $href = . }}{{ end }}
+<li><span class="y">{{ .year }}</span><span class="t">{{ if $href }}<a href="{{ $href }}" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</span><span class="j"><i>{{ .journal }}</i>{{ with .vol }}, {{ . }}{{ end }}</span></li>

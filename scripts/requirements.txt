@@ -1,0 +1,2 @@
+anthropic>=0.80
+ruamel.yaml>=0.18

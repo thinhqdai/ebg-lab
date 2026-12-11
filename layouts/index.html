@@ -1,0 +1,62 @@
+{{ define "main" }}
+{{ $lang := .Language.Lang }}
+<section class="hero">
+  <div class="wrap hero-txt">
+    <p class="kicker">{{ i18n "labName" }} · Hiroshima University</p>
+    <h1>{{ i18n "tagline" }}</h1>
+    <div class="lead">{{ .Content }}</div>
+  </div>
+  <div class="hero-pic">{{ partial "hero-svg.html" . }}</div>
+</section>
+
+<section class="band themes">
+  <div class="wrap">
+    <h2>{{ i18n "research" }}</h2>
+    {{ with .Site.GetPage "/research" }}
+    <div class="grid3">
+      {{ $secs := split .RawContent "## " }}
+      {{ range after 1 $secs }}{{ $lines := split . "\n" }}
+      <article class="card"><h3>{{ index $lines 0 }}</h3><p>{{ delimit (after 1 $lines) " " | markdownify | plainify | truncate 190 }}</p></article>
+      {{ end }}
+    </div>
+    <p><a class="more" href="{{ .RelPermalink }}">{{ i18n "readMore" }} →</a></p>
+    {{ end }}
+  </div>
+</section>
+
+<section class="band methods">
+  <div class="wrap">
+    <h2>{{ i18n "methods" }}</h2>
+    <ul class="chips">{{ range slice "ICP-MS / OES" "XRD" "SEM-EDS" "FT-IR" "XPS" "Microbial isolation" "DNA sequencing" "eDNA" "Real-time PCR" }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+</section>
+
+<section class="band two">
+  <div class="wrap cols">
+    <div>
+      <h2>{{ i18n "latestNews" }}</h2>
+      <ul class="news">
+      {{ range first 3 (where .Site.RegularPages "Section" "news").ByDate.Reverse }}
+        <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ end }}
+      </ul>
+      {{ with .Site.GetPage "/news" }}<a class="more" href="{{ .RelPermalink }}">{{ i18n "allNews" }} →</a>{{ end }}
+    </div>
+    <div>
+      <h2>{{ i18n "recentPubs" }}</h2>
+      <ol class="pubs short">{{ range first 5 .Site.Data.publications }}{{ partial "pub.html" . }}{{ end }}</ol>
+      {{ with .Site.GetPage "/publications" }}<a class="more" href="{{ .RelPermalink }}">{{ i18n "allPubs" }} →</a>{{ end }}
+    </div>
+  </div>
+</section>
+
+{{ with .Site.GetPage "/join" }}
+<section class="band cta">
+  <div class="wrap cta-in">
+    <h2>{{ .Title }}</h2>
+    <p>{{ .Params.blurb }}</p>
+    <a class="btn" href="{{ .RelPermalink }}">{{ i18n "readMore" }} →</a>
+  </div>
+</section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ $lang := .Language.Lang }}
+<section class="band page"><div class="wrap">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Params.lead }}</p>
+  <div class="prose cols-prose">{{ .Content }}</div>
+  <h2>{{ i18n "grants" }}</h2>
+  <table class="stack grants">
+    <thead><tr><th>{{ i18n "research" }}</th><th>Funder</th><th>Years</th></tr></thead>
+    <tbody>{{ range .Site.Data.grants }}<tr><td>{{ partial "loc.html" (dict "v" .title "lang" $lang) }}</td><td>{{ .funder }}</td><td class="nw">{{ .years }}</td></tr>{{ end }}</tbody>
+  </table>
+</div></section>
+{{ end }}

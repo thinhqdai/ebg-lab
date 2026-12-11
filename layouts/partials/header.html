@@ -1,0 +1,20 @@
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{{ .Site.Home.RelPermalink }}" aria-label="{{ i18n "home" }}">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="9" fill="var(--sea)"/><path d="M0 22q10-6 20 0t20 0V40H0z" fill="var(--silt)"/><path d="M0 30q10-5 20 0t20 0V40H0z" fill="var(--mud)"/><circle cx="13" cy="14" r="2.4" fill="var(--coral)"/><rect x="24" y="12" width="5" height="3" rx="1" fill="#fff" opacity=".85"/></svg>
+      <span><b>EBG-Lab</b><small>{{ i18n "labName" }}</small></span>
+    </a>
+    <nav class="nav scroll" aria-label="Main">
+      {{ $cur := .RelPermalink }}
+      {{ range .Site.Params.nav }}{{ $k := .key }}{{ with $.Site.GetPage .page }}{{ $u := .RelPermalink }}<a href="{{ $u }}"{{ if or (eq $cur $u) (and (eq .Kind "section") (hasPrefix $cur (strings.TrimSuffix ".html" $u))) }} aria-current="page"{{ end }}>{{ i18n $k }}</a>{{ end }}{{ end }}
+    </nav>
+    <div class="langs" aria-label="{{ i18n "lang" }}">
+      {{ $page := . }}
+      {{ range .Site.Languages }}
+        {{ $t := where $page.AllTranslations "Language.Lang" .Lang }}
+        {{ if eq .Lang $page.Language.Lang }}<span aria-current="true">{{ upper .Lang }}</span>
+        {{ else if $t }}<a href="{{ (index $t 0).RelPermalink }}" hreflang="{{ .Lang }}" title="{{ .LanguageName }}">{{ upper .Lang }}</a>{{ end }}
+      {{ end }}
+    </div>
+  </div>
+</header>
