@@ -31,6 +31,42 @@
   </div>
 </section>
 
+{{ $fw := resources.Match "img/fieldwork/*" }}
+{{ if $fw }}
+<section class="band fieldwork">
+  <div class="wrap">
+    <h2>{{ i18n "fieldwork" }}</h2>
+    <div class="gal" data-gal>
+      <div class="gal-main">
+        {{ range $i, $p := $fw }}{{ $b := $p.Fit "1600x1100 q80" }}
+        <img src="{{ $b.RelPermalink }}" width="{{ $b.Width }}" height="{{ $b.Height }}" alt="{{ i18n "fieldwork" }} {{ add $i 1 }}" {{ if $i }}loading="lazy" {{ else }}class="on" {{ end }}>
+        {{ end }}
+        <button class="gal-nav prev" type="button" aria-label="Previous">‹</button>
+        <button class="gal-nav next" type="button" aria-label="Next">›</button>
+      </div>
+      <div class="gal-strip">
+        {{ range $i, $p := $fw }}{{ $t := $p.Fill "200x140 q75" }}
+        <button type="button" {{ if not $i }}class="on" aria-current="true"{{ end }}><img src="{{ $t.RelPermalink }}" width="100" height="70" alt="" loading="lazy"></button>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{const g=document.querySelector('[data-gal]');if(!g)return;
+const big=[...g.querySelectorAll('.gal-main img')],th=[...g.querySelectorAll('.gal-strip button')],strip=g.querySelector('.gal-strip');
+let i=0,t=null;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(n){big[i].classList.remove('on');th[i].classList.remove('on');th[i].removeAttribute('aria-current');
+i=(n+big.length)%big.length;big[i].classList.add('on');th[i].classList.add('on');th[i].setAttribute('aria-current','true');
+const b=th[i];strip.scrollTo({left:b.offsetLeft-strip.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}
+function play(){if(still)return;stop();t=setInterval(()=>show(i+1),4500)}function stop(){clearInterval(t)}
+th.forEach((b,n)=>b.onclick=()=>{show(n);play()});
+g.querySelector('.prev').onclick=()=>{show(i-1);play()};g.querySelector('.next').onclick=()=>{show(i+1);play()};
+g.addEventListener('mouseenter',stop);g.addEventListener('mouseleave',play);g.addEventListener('focusin',stop);
+play()})();
+</script>
+{{ end }}
+
 <section class="band two">
   <div class="wrap cols">
     <div>

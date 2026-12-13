@@ -1,5 +1,5 @@
 ---
 title: EBG-Lab
-translated_from: acfeefc3bdfd
+translated_from: 5ddd50c4c53f
 ---
-Chúng tôi nghiên cứu hành vi của nguyên tố độc và vi nhựa tại giao diện đất – trầm tích và nước. Các dự án hiện tại theo dõi quá trình phân hủy sinh học của nhựa trong hệ sinh thái carbon xanh ven biển, như rừng ngập mặn và rạn san hô, ở châu Á.
+Các dự án hiện tại theo dõi quá trình phân hủy sinh học của nhựa trong rừng ngập mặn và rạn san hô ở châu Á. Chúng tôi cũng phát triển vật liệu hấp phụ để loại bỏ kim loại nặng và á kim khỏi đất và nước.
