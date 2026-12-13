@@ -3,9 +3,18 @@
 <section class="band page"><div class="wrap">
   <h1>{{ .Title }}</h1>
   <p class="lead">{{ i18n "labSpace" }}: IDEC-314, IDEC-311 (darkroom), IDEC-E011</p>
+  {{ $hasImg := false }}{{ range .Site.Data.equipment }}{{ range .items }}{{ if and (reflect.IsMap .) .img }}{{ $hasImg = true }}{{ end }}{{ end }}{{ end }}
+  {{ if $hasImg }}<p class="hint">{{ i18n "eqHint" }}</p>{{ end }}
   <div class="equip">
   {{ range .Site.Data.equipment }}
-    <section><h2>{{ partial "loc.html" (dict "v" .cat "lang" $lang) }}</h2><ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul></section>
+    <section><h2>{{ partial "loc.html" (dict "v" .cat "lang" $lang) }}</h2><ul>
+    {{ range .items }}
+      {{ if reflect.IsMap . }}
+        {{ if .img }}<li class="eq has-img" tabindex="0">{{ .name }} <span class="cam" aria-hidden="true"></span><span class="eq-pop"><img src="{{ print "img/equipment/" .img | relURL }}" alt="{{ .name }}" loading="lazy"><span>{{ .name }}</span></span></li>
+        {{ else }}<li>{{ .name }}</li>{{ end }}
+      {{ else }}<li>{{ . }}</li>{{ end }}
+    {{ end }}
+    </ul></section>
   {{ end }}
   </div>
 </div></section>

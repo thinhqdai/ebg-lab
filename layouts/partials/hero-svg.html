@@ -20,11 +20,28 @@
     <g id="weed2" stroke="var(--leaf3)" stroke-width="4" fill="none" stroke-linecap="round">
       <path d="M-6 0q-10-30 4-58"/><path d="M4 0q8-26 2-50"/>
     </g>
+    <!-- fish facing left -->
+    <g id="fish"><path d="M14 0l14-10v20z" fill="var(--fish2)"/><ellipse cx="0" cy="0" rx="18" ry="9" fill="var(--fish)"/><path d="M-2-8q6 8 0 16" stroke="var(--fish2)" stroke-width="2" fill="none"/><circle cx="-10" cy="-2" r="2" fill="var(--ink-d)"/></g>
+    <!-- crab -->
+    <g id="crab" stroke="var(--crab2)" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <path d="M-10 2l-10 6M-10 5l-8 9M10 2l10 6M10 5l8 9"/>
+      <path d="M-9-6l-8-10M9-6l8-10"/>
+      <ellipse cx="0" cy="0" rx="14" ry="9" fill="var(--crab)" stroke="none"/>
+      <circle cx="-19" cy="-18" r="5" fill="var(--crab)" stroke="none"/><circle cx="19" cy="-18" r="5" fill="var(--crab)" stroke="none"/>
+      <circle cx="-4" cy="-9" r="1.8" fill="var(--ink-d)" stroke="none"/><circle cx="4" cy="-9" r="1.8" fill="var(--ink-d)" stroke="none"/>
+    </g>
+    <!-- clam -->
+    <g id="clam"><path d="M-14 4q0-16 14-16t14 16z" fill="var(--clam)" stroke="var(--ochre-d)" stroke-width="2"/><path d="M0-12v16M-7-9l3 13M7-9l-3 13" stroke="var(--ochre-d)" stroke-width="1.4"/><rect x="-15" y="3" width="30" height="4" rx="2" fill="var(--ochre-d)"/></g>
     <!-- rod-shaped bacterium -->
     <g id="bac"><rect x="-9" y="-4" width="18" height="8" rx="4" fill="var(--bac)" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></g>
   </defs>
 
-  <circle cx="1150" cy="62" r="34" fill="var(--sun)" opacity=".9"/>
+  <g transform="translate(1090 62)">
+    <g stroke="var(--sun)" stroke-width="4" stroke-linecap="round" opacity=".55">
+      <path d="M0-46v-16M0 46v16M-46 0h-16M46 0h16M32.5-32.5l11-11M-32.5-32.5l-11-11M32.5 32.5l11 11M-32.5 32.5l-11 11"/>
+    </g>
+    <circle r="34" fill="var(--sun)" opacity=".9"/>
+  </g>
 
   <path d="M0 190q60-10 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V330H0z" fill="url(#sea)"/>
   <path d="M0 190q60-10 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
@@ -76,9 +93,32 @@
 
   <!-- eDNA: a double helix drifting in the water column -->
   <g transform="translate(556 222) rotate(-62)" class="dna">
-    <path d="M0 0c12 8 12 20 0 28s-12 20 0 28 12 20 0 28" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M0 0c-12 8-12 20 0 28s12 20 0 28-12 20 0 28" fill="none" stroke="var(--dna)" stroke-width="3.5" stroke-linecap="round"/>
-    <g stroke="#ffffffb0" stroke-width="2"><path d="M-8 7h16M-8 21h16M-8 35h16M-8 49h16M-8 63h16M-8 77h16"/></g>
+    <g stroke="#fff" stroke-width="2.5"><path d="M-8 7h16M-8 21h16M-8 35h16M-8 49h16M-8 63h16M-8 77h16"/></g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M0 0c12 8 12 20 0 28s-12 20 0 28 12 20 0 28" stroke="var(--ink-d)" stroke-width="7"/>
+      <path d="M0 0c-12 8-12 20 0 28s12 20 0 28-12 20 0 28" stroke="var(--ink-d)" stroke-width="7"/>
+      <path d="M0 0c12 8 12 20 0 28s-12 20 0 28 12 20 0 28" stroke="#ffd23f" stroke-width="4"/>
+      <path d="M0 0c-12 8-12 20 0 28s12 20 0 28-12 20 0 28" stroke="#ff4fa3" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- fish -->
+  <use href="#fish" transform="translate(872 232)"/>
+  <use href="#fish" transform="translate(766 302) scale(.75)"/>
+  <use href="#fish" transform="translate(1150 222) scale(-.8 .8)"/>
+  <use href="#fish" transform="translate(508 252) scale(.6)"/>
+  <!-- crabs on the sediment surface, clams buried in it -->
+  <use href="#crab" transform="translate(358 336)"/>
+  <use href="#crab" transform="translate(890 326) scale(.85)"/>
+  <use href="#clam" transform="translate(300 380)"/>
+  <use href="#clam" transform="translate(650 392) scale(.9)"/>
+  <use href="#clam" transform="translate(150 372) scale(.8)"/>
+  <!-- toxic elements in the sediment -->
+  <g class="el" font-size="15" font-weight="700" text-anchor="middle">
+    <g transform="translate(160 440)"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text y="6">Pb</text></g>
+    <g transform="translate(400 470)"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text y="6">As</text></g>
+    <g transform="translate(600 505)"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text y="6">Cr</text></g>
+    <g transform="translate(800 470)"><rect x="-17" y="-17" width="34" height="34" rx="5"/><text y="6">Ni</text></g>
   </g>
 
   <!-- sediment core -->

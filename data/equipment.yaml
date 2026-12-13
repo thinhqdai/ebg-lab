@@ -1,3 +1,5 @@
+# Each item is a name, or {name: ..., img: file.jpg} with the photo in static/img/equipment/.
+# Items with a photo show it when the mouse points at the name.
 - cat: {en: Microscopy and imaging, ja: 顕微鏡・イメージング, vi: Kính hiển vi và chụp ảnh}
   items: ["Shimadzu micro FT-IR (IRAffinity-1S + MIRacle 10 ATR; AIM-9000)", "Keyence VK laser microscope (10×–150×)", "Fluorescence microscope", "Biological microscope", "Stereo microscope (60×)"]
 - cat: {en: PCR and molecular biology, ja: PCR・分子生物学, vi: PCR và sinh học phân tử}

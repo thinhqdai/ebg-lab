@@ -26,4 +26,6 @@ emailLabel: Email
 waterLabel: Seawater
 sedimentLabel: Sediment
 mangroveLabel: Mangrove
-bacteriaLabel: Marine bacteria
+bacteriaLabel: MPs + marine biofilm
+eqHint: Point at (or tap) an instrument marked with a camera icon to see its photo.
+ongoing: Ongoing
