@@ -3,7 +3,7 @@
   <h1>{{ .Title }}</h1>
   <ul class="news big">
   {{ range .Pages.ByDate.Reverse }}
-    <li><time>{{ if .Params.undated }}{{ i18n "ongoing" }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}</time><div><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Summary | plainify | truncate 200 }}</p></div></li>
+    <li class="nitem">{{ $u := .RelPermalink }}<time>{{ partial "date.html" . }}</time><div><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Summary | plainify | truncate 220 }}</p></div>{{ with .Params.image }}<a class="nthumb" href="{{ $u }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>{{ end }}</li>
   {{ end }}
   </ul>
 </div></section>

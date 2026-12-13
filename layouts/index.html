@@ -37,7 +37,7 @@
       <h2>{{ i18n "latestNews" }}</h2>
       <ul class="news">
       {{ range first 3 (where .Site.RegularPages "Section" "news").ByDate.Reverse }}
-        <li><time>{{ if .Params.undated }}{{ i18n "ongoing" }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        <li><time>{{ partial "date.html" . }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
       {{ end }}
       </ul>
       {{ with .Site.GetPage "/news" }}<a class="more" href="{{ .RelPermalink }}">{{ i18n "allNews" }} →</a>{{ end }}

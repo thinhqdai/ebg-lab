@@ -5,7 +5,7 @@ PICTURE: a mangrove coast cut open, plastic fragments sinking from water into se
 COLOUR and TYPE: the lab logo's navy and sky blue dominant, sediment ochre support, coral accent for plastics; Be Vietnam Pro + Noto Sans JP.
 LAYOUT: full-bleed scene with the claim over it, then bands that descend like strata to a dark peat footer.
 */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
  --bg:light-dark(#ffffff,#0a1626);--ink:light-dark(#0f2238,#e6eef7);--mute:light-dark(#4a5d72,#a2b4c8);
  --sea:light-dark(#0b4a8f,#0a3466);--sea2:light-dark(#2f8fd0,#1d5f9a);--sky1:light-dark(#ffffff,#0b1a2b);--sky2:light-dark(#eaf5fc,#13304a);--sun:light-dark(#ffd27a,#e9e2c8);
  --silt:light-dark(#d9bf8c,#7d6845);--mud:light-dark(#a9824c,#5e4b30);--peat:light-dark(#5b4330,#3a2b1f);--bark:light-dark(#5b4330,#2f2219);
@@ -126,7 +126,7 @@ th{color:var(--mute);font-weight:500}
 .cam{display:inline-block;width:14px;height:11px;border-radius:3px;background:var(--sea2);vertical-align:-1px;position:relative}
 .cam::after{content:"";position:absolute;inset:3px 4px;border-radius:50%;background:#fff}
 .eq-pop{position:absolute;left:0;bottom:calc(100% + 8px);z-index:4;width:min(280px,80vw);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0f223833;padding:8px;display:none;font-size:14px;color:var(--mute)}
-.eq-pop img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:6px;background:var(--card)}
+.eq-pop img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:8px;margin-bottom:6px;background:#fff}
 .eq:hover .eq-pop,.eq:focus .eq-pop,.eq:focus-within .eq-pop{display:block}
 .equip section{position:relative}
 .ion circle.h{opacity:.35}.ion text{fill:#fff;font-weight:700;font-family:inherit}.ion .q{font-size:10px}
@@ -134,5 +134,11 @@ th{color:var(--mute);font-weight:500}
 .pics{margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
 .pics img{width:100%;height:100%;max-height:420px;object-fit:cover;border-radius:10px}
 .pics figcaption{grid-column:1/-1;color:var(--mute);font-size:14px}
-.research-pic{margin:8px 0 28px}.research-pic img{width:100%;max-height:440px;object-fit:cover;border-radius:14px;display:block}
+.research-pic{float:right;width:min(420px,42%);margin:0 0 20px 36px}.research-pic img{width:100%;height:auto;border-radius:14px;display:block}
+@media(max-width:700px){.research-pic{float:none;width:100%;margin:0 0 20px}}
+.grants{clear:both}
 .research-pic figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+.news.big li.nitem{grid-template-columns:7.2em minmax(0,1fr) 120px;align-items:start}
+.nthumb img{width:120px;height:120px;object-fit:cover;object-position:top;border-radius:10px;display:block}
+@media(max-width:600px){.news.big li.nitem{grid-template-columns:minmax(0,1fr) 88px}.news.big li.nitem time{grid-column:1/-1}.nthumb img{width:88px;height:88px}}
+.news-pic{margin:8px 0 24px}.news-pic img{display:block;width:min(100%,600px);height:auto;border-radius:12px;box-shadow:0 8px 28px #0f22381f}
