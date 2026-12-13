@@ -1,6 +1,8 @@
 ---
 title: "Research"
 layout: research
+image: img/news/fieldwork-mangrove.jpg
+caption: "Fieldwork in a mangrove forest"
 lead: "Pollutants move, transform and accumulate where solids meet water. We follow them there, from the field to the molecule."
 ---
 ## Toxic elements in soil, sediment and groundwater

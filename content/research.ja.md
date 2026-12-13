@@ -1,8 +1,10 @@
 ---
 title: 研究
 layout: research
+image: img/news/fieldwork-mangrove.jpg
+caption: マングローブ林でのフィールドワーク
 lead: 汚染物質は、固体と水が接する場所で移動し、変化し、蓄積します。私たちはフィールドから分子レベルまで、その動態を追跡します。
-translated_from: 2cad6f5d7aa6
+translated_from: 8b503a410ff9
 ---
 ## 土壌・堆積物・地下水中の有害元素
 ヒ素、カドミウム、鉛などの有害元素は、南・東南アジアの水田、河口域、帯水層に入り込みます。その化学形態と移動性を測定し、生態系と人の健康へのリスクを評価します。

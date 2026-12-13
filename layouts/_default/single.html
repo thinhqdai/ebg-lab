@@ -2,6 +2,6 @@
 <article class="band page"><div class="wrap narrow">
   {{ if eq .Section "news" }}<time class="date">{{ if .Params.undated }}{{ i18n "ongoing" }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}</time>{{ end }}
   <h1>{{ .Title }}</h1>
-  <div class="prose">{{ .Content }}</div>
+  <div class="prose">{{ .Content | replaceRE "src=\"/img/" (printf "src=\"%s" ("img/" | relURL)) | safeHTML }}</div>
 </div></article>
 {{ end }}

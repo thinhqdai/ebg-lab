@@ -3,6 +3,7 @@
 <section class="band page"><div class="wrap">
   <h1>{{ .Title }}</h1>
   <p class="lead">{{ .Params.lead }}</p>
+  {{ with .Params.image }}<figure class="research-pic"><img src="{{ . | relURL }}" alt=""><figcaption>{{ $.Params.caption }}</figcaption></figure>{{ end }}
   <div class="prose cols-prose">{{ .Content }}</div>
   <h2>{{ i18n "grants" }}</h2>
   <table class="stack grants">
