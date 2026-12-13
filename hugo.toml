@@ -29,6 +29,9 @@ disableKinds = ["taxonomy", "term"]
 
 # Menu: names come from i18n keys, see layouts/partials/header.html
 [[params.nav]]
+  key = "home"
+  page = "/"
+[[params.nav]]
   key = "research"
   page = "/research"
 [[params.nav]]
