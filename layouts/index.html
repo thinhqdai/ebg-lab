@@ -1,11 +1,11 @@
 {{ define "main" }}
 {{ $lang := .Language.Lang }}
 <section class="hero">
-  <div class="wrap hero-txt">
+  <div class="hero-band"><div class="wrap hero-txt">
     <p class="kicker">{{ i18n "labName" }} · Hiroshima University</p>
     <h1>{{ i18n "tagline" }}</h1>
     <div class="lead">{{ .Content }}</div>
-  </div>
+  </div></div>
   <div class="hero-pic">{{ partial "hero-svg.html" . }}</div>
 </section>
 
