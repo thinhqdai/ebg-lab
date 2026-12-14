@@ -56,7 +56,7 @@
     - {name: "Thermo Heratherm incubator", img: heratherm.jpg}
     - {name: "TAITEC HB-80 incubator", img: taitec-hb80.jpg}
     - {name: "Dry bath (Yooning)", img: dry-bath.jpg}
-    - "Temperature-controlled shaker"
+    - {name: "Temperature-controlled shaker", img: shaker.jpg}
     - {name: "IKA RH basic 1 hotplate stirrer", img: rh-basic.jpg}
     - {name: "Hotplate and digestion tubes (AS ONE EC-1200N)", img: hotplate.jpg}
 - cat: {en: Cold storage, ja: 低温保存, vi: Bảo quản lạnh}
