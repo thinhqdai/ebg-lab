@@ -36,7 +36,7 @@ jobs:
         with: { hugo-version: "0.139.4", extended: true }
       - id: pages
         uses: actions/configure-pages@v5
-      - run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - run: hugo --minify   # site address comes from baseURL in hugo.toml
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
   deploy:
