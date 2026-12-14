@@ -20,6 +20,7 @@
   items:
     - {name: "Quantom Tx microbial cell counter", img: quantom-tx.jpg}
     - {name: "Quantom centrifuge", img: quantom-centrifuge.jpg}
+    - {name: "Shimadzu MHP-1 mini hand press (KBr pellets for FT-IR)", img: mhp-1.jpg}
     - {name: "Eyela FDU-2110 freeze dryer", img: freeze-dryer.jpg}
     - {name: "Bead crusher (Taitec μT-01N)", img: bead-crusher.jpg}
     - {name: "IKA T18 homogenizer", img: ika-t18.jpg}
@@ -59,6 +60,7 @@
     - {name: "Panasonic cooler (0–4 °C)", img: panasonic-cooler.jpg}
     - {name: "Nihon freezer (−26 °C)", img: nihon-26.jpg}
     - {name: "Nihon 150 L bio-showcase (4 °C)", img: bio-showcase.jpg}
+    - {name: "Nihon Freezer bio-showcase, non-CFC refrigerator (LKUV-1613HC)", img: lkuv-1613hc.jpg}
     - {name: "Panasonic ultra-low freezer (−85 °C)", img: panasonic-85.jpg}
     - {name: "Cryogenic tanks", img: cryo.jpg}
 - cat: {en: Sterile work and safety, ja: 無菌操作・安全, vi: Thao tác vô trùng và an toàn}
