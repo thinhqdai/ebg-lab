@@ -18,4 +18,14 @@
   {{ end }}
   </div>
 </div></section>
+<script>
+/* Show the photo below the name when there is not enough room above it (under the sticky header). */
+(()=>{const head=document.querySelector('.top');
+function place(e){const li=e.currentTarget,pop=li.querySelector('.eq-pop');if(!pop)return;
+li.classList.remove('below');pop.style.visibility='hidden';pop.style.display='block';
+const im=pop.querySelector('img'),h=(im&&im.complete&&im.naturalHeight)?pop.offsetHeight:400;
+const top=li.getBoundingClientRect().top-h-8,limit=head?head.getBoundingClientRect().bottom+4:4;
+pop.style.display='';pop.style.visibility='';if(top<limit)li.classList.add('below')}
+document.querySelectorAll('.eq.has-img').forEach(li=>{li.addEventListener('mouseenter',place);li.addEventListener('focus',place)})})();
+</script>
 {{ end }}

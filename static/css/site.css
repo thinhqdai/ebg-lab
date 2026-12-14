@@ -154,3 +154,4 @@ th{color:var(--mute);font-weight:500}
 .gal-strip button.on,.gal-strip button:hover{opacity:1;border-color:var(--sea2)}
 .gal-strip img{display:block;width:100px;height:70px;object-fit:cover;border-radius:5px}
 @media(max-width:600px){.gal-main{aspect-ratio:4/3}.gal-nav{width:36px;height:36px;font-size:22px}}
+.eq.below .eq-pop{bottom:auto;top:calc(100% + 8px)}
