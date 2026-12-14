@@ -13,6 +13,7 @@
     - {name: "Takara TP350 PCR", img: takara-tp350.jpg}
     - {name: "Mini PCR and MiniGel set", img: minipcr.jpg}
     - {name: "Gel electrophoresis system", img: gel-electrophoresis.jpg}
+    - {name: "Advance Mupid-2plus submarine electrophoresis system", img: mupid-2plus.jpg}
     - {name: "UV transilluminator (Maestrogen MB-21)", img: transilluminator.jpg}
     - {name: "NanoVue (GE HealthCare)", img: nanovue.jpg}
     - {name: "Qubit fluorometer", img: qubit.jpg}
@@ -30,9 +31,11 @@
     - {name: "Kubota microtube centrifuge", img: kubota-micro.jpg}
     - {name: "IKA G-L microtube centrifuge", img: ika-gl.jpg}
     - {name: "Vacuum filtration manifold, EZ-Fit pump set", img: filtration.jpg}
+    - {name: "Vortex-Genie 2 vortex mixer", img: vortex-genie2.jpg}
+    - {name: "AS ONE GHW-3000 vortex mixer", img: ghw-3000.jpg}
     - {name: "Mortars", img: mortars.jpg}
     - {name: "Sieves", img: sieves.jpg}
-    - "Soil auger and sampler set"
+    - {name: "Soil auger and sampler set", img: soil-auger.jpg}
 - cat: {en: Chemical analysis, ja: 化学分析, vi: Phân tích hóa học}
   items:
     - {name: "Jasco FT/IR-4200", img: jasco-ftir.jpg}
@@ -47,6 +50,7 @@
   items:
     - {name: "Eyela NDS-520 oven", img: eyela-oven.jpg}
     - {name: "AS ONE KM-600 oven", img: asone-oven.jpg}
+    - {name: "Hydrothermal autoclave reactors", img: autoclave-reactors.jpg}
     - {name: "Programmable furnace", img: furnace.jpg}
     - {name: "Low-temperature incubator", img: low-incubator.jpg}
     - {name: "Thermo Heratherm incubator", img: heratherm.jpg}
@@ -73,5 +77,4 @@
     - {name: "Vacuum drying oven", img: vacuum-oven.jpg}
     - {name: "Vacuum desiccator and pump", img: vacuum-desiccator.jpg}
     - {name: "Auto-dry desiccator", img: auto-desiccator.jpg}
-    - "Vortex-Genie 2"
     - {name: "APC Smart-UPS 1000", img: ups.jpg}
