@@ -38,11 +38,11 @@ disableKinds = ["taxonomy", "term"]
   key = "publications"
   page = "/publications"
 [[params.nav]]
-  key = "members"
-  page = "/members"
-[[params.nav]]
   key = "equipment"
   page = "/equipment"
+[[params.nav]]
+  key = "members"
+  page = "/members"
 [[params.nav]]
   key = "news"
   page = "/news"
