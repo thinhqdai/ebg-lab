@@ -6,7 +6,7 @@ caption: Khảo sát thực địa tại rừng ngập mặn Cần Giờ, Thành
   Việt Nam
 lead: Chất ô nhiễm di chuyển, biến đổi và tích lũy tại nơi chất rắn gặp nước. 
   Chúng tôi theo dõi chúng ở đó, từ hiện trường đến cấp độ phân tử.
-translated_from: a6e1168f96a9
+translated_from: 5804bb0ff80e
 ---
 ## Nhựa trong hệ sinh thái carbon xanh ven biển
 Trầm tích rừng ngập mặn và thảm cỏ biển lưu giữ carbon và giữ lại nhựa. Chúng tôi kiểm tra sự phân hủy nhựa dưới ánh sáng mặt trời và vi sinh vật, phân lập vi khuẩn phân hủy nhựa, và theo dõi đa dạng sinh học biển bằng DNA môi trường.
