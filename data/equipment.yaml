@@ -30,6 +30,8 @@
     - {name: "Kubota 5200 centrifuge", img: kubota-5200.jpg}
     - {name: "Kubota microtube centrifuge", img: kubota-micro.jpg}
     - {name: "IKA G-L microtube centrifuge", img: ika-gl.jpg}
+    - {name: "AS ONE HSC-12000 centrifuge", img: asone-hsc12000.jpg}
+    - {name: "Optima OS-100B centrifuge", img: optima-os100b.jpg}
     - {name: "Vacuum filtration manifold, EZ-Fit pump set", img: filtration.jpg}
     - {name: "Vortex-Genie 2 vortex mixer", img: vortex-genie2.jpg}
     - {name: "AS ONE GHW-3000 vortex mixer", img: ghw-3000.jpg}
@@ -50,6 +52,7 @@
   items:
     - {name: "Eyela NDS-520 oven", img: eyela-oven.jpg}
     - {name: "AS ONE KM-600 oven", img: asone-oven.jpg}
+    - {name: "ETTAS KM-450V oven", img: ettas-km450v.jpg}
     - {name: "Hydrothermal autoclave reactors", img: autoclave-reactors.jpg}
     - {name: "Programmable furnace", img: furnace.jpg}
     - {name: "Low-temperature incubator", img: low-incubator.jpg}
@@ -57,7 +60,10 @@
     - {name: "TAITEC HB-80 incubator", img: taitec-hb80.jpg}
     - {name: "Dry bath (Yooning)", img: dry-bath.jpg}
     - {name: "Temperature-controlled shaker", img: shaker.jpg}
+    - {name: "DLAB SK-L180E shaker", img: dlab-skl180e.jpg}
+    - {name: "Bio Craft BC-740 labo shaker", img: labo-shaker-bc740.jpg}
     - {name: "IKA RH basic 1 hotplate stirrer", img: rh-basic.jpg}
+    - {name: "Thermolyne Cimarec 2 hotplate stirrer", img: cimarec2.jpg}
     - {name: "Hotplate and digestion tubes (AS ONE EC-1200N)", img: hotplate.jpg}
 - cat: {en: Cold storage, ja: 低温保存, vi: Bảo quản lạnh}
   items:
