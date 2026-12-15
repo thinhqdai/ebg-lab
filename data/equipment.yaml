@@ -17,27 +17,6 @@
     - {name: "UV transilluminator (Maestrogen MB-21)", img: transilluminator.jpg}
     - {name: "NanoVue (GE HealthCare)", img: nanovue.jpg}
     - {name: "Qubit fluorometer", img: qubit.jpg}
-- cat: {en: Sample preparation, ja: 試料調製, vi: Chuẩn bị mẫu}
-  items:
-    - {name: "Quantom Tx microbial cell counter", img: quantom-tx.jpg}
-    - {name: "Quantom centrifuge", img: quantom-centrifuge.jpg}
-    - {name: "Shimadzu MHP-1 mini hand press (KBr pellets for FT-IR)", img: mhp-1.jpg}
-    - {name: "Eyela FDU-2110 freeze dryer", img: freeze-dryer.jpg}
-    - {name: "Bead crusher (Taitec μT-01N)", img: bead-crusher.jpg}
-    - {name: "IKA T18 homogenizer", img: ika-t18.jpg}
-    - {name: "Ultrasonic homogenizer", img: ultrasonic.jpg}
-    - {name: "Pot mill (Shimpo PTA-01)", img: pot-mill.jpg}
-    - {name: "Kubota 5200 centrifuge", img: kubota-5200.jpg}
-    - {name: "Kubota microtube centrifuge", img: kubota-micro.jpg}
-    - {name: "IKA G-L microtube centrifuge", img: ika-gl.jpg}
-    - {name: "AS ONE HSC-12000 centrifuge", img: asone-hsc12000.jpg}
-    - {name: "Optima OS-100B centrifuge", img: optima-os100b.jpg}
-    - {name: "Vacuum filtration manifold, EZ-Fit pump set", img: filtration.jpg}
-    - {name: "Vortex-Genie 2 vortex mixer", img: vortex-genie2.jpg}
-    - {name: "AS ONE GHW-3000 vortex mixer", img: ghw-3000.jpg}
-    - {name: "Mortars", img: mortars.jpg}
-    - {name: "Sieves", img: sieves.jpg}
-    - {name: "Soil auger and sampler set", img: soil-auger.jpg}
 - cat: {en: Chemical analysis, ja: 化学分析, vi: Phân tích hóa học}
   items:
     - {name: "Jasco FT/IR-4200", img: jasco-ftir.jpg}
@@ -48,6 +27,53 @@
     - {name: "Horiba LAQUA pH/EC meter", img: laqua.jpg}
     - {name: "Electronic balances", img: balance.jpg}
     - {name: "Micropipettes", img: pipettes.jpg}
+- cat: {en: Sterile work and safety, ja: 無菌操作・安全, vi: Thao tác vô trùng và an toàn}
+  items:
+    - {name: "Esco AC2-4N7 biosafety cabinet", img: esco-bsc.jpg}
+    - {name: "ALP 2346A autoclave", img: autoclave.jpg}
+    - {name: "Clean bench (CT-900UVAX)", img: clean-bench.jpg}
+    - {name: "Clean box", img: clean-box.jpg}
+    - {name: "Dust-proof booth", img: dust-booth.jpg}
+    - {name: "APC Smart-UPS 1000", img: ups.jpg}
+- cat: {en: Cold storage, ja: 低温保存, vi: Bảo quản lạnh}
+  items:
+    - {name: "Panasonic cooler (0–4 °C)", img: panasonic-cooler.jpg}
+    - {name: "Nihon freezer (−26 °C)", img: nihon-26.jpg}
+    - {name: "Nihon 150 L bio-showcase (4 °C)", img: bio-showcase.jpg}
+    - {name: "Nihon Freezer bio-showcase, non-CFC refrigerator (LKUV-1613HC)", img: lkuv-1613hc.jpg}
+    - {name: "Panasonic ultra-low freezer (−85 °C)", img: panasonic-85.jpg}
+    - {name: "Cryogenic tanks", img: cryo.jpg}
+- cat: {en: Drying and desiccation, ja: 乾燥・デシケーター, vi: Sấy khô và hút ẩm}
+  items:
+    - {name: "Eyela FDU-2110 freeze dryer", img: freeze-dryer.jpg}
+    - {name: "Vacuum drying oven", img: vacuum-oven.jpg}
+    - {name: "Vacuum desiccator and pump", img: vacuum-desiccator.jpg}
+    - {name: "Auto-dry desiccator", img: auto-desiccator.jpg}
+- cat: {en: Centrifugation and mixing, ja: 遠心分離・撹拌, vi: Ly tâm và khuấy trộn}
+  items:
+    - {name: "Quantom centrifuge", img: quantom-centrifuge.jpg}
+    - {name: "Kubota 5200 centrifuge", img: kubota-5200.jpg}
+    - {name: "Kubota microtube centrifuge", img: kubota-micro.jpg}
+    - {name: "IKA G-L microtube centrifuge", img: ika-gl.jpg}
+    - {name: "AS ONE HSC-12000 centrifuge", img: asone-hsc12000.jpg}
+    - {name: "Optima OS-100B centrifuge", img: optima-os100b.jpg}
+    - {name: "Vortex-Genie 2 vortex mixer", img: vortex-genie2.jpg}
+    - {name: "AS ONE GHW-3000 vortex mixer", img: ghw-3000.jpg}
+    - {name: "Temperature-controlled shaker", img: shaker.jpg}
+    - {name: "DLAB SK-L180E shaker", img: dlab-skl180e.jpg}
+    - {name: "Bio Craft BC-740 labo shaker", img: labo-shaker-bc740.jpg}
+- cat: {en: Sample preparation, ja: 試料調製, vi: Chuẩn bị mẫu}
+  items:
+    - {name: "Quantom Tx microbial cell counter", img: quantom-tx.jpg}
+    - {name: "Shimadzu MHP-1 mini hand press (KBr pellets for FT-IR)", img: mhp-1.jpg}
+    - {name: "Bead crusher (Taitec μT-01N)", img: bead-crusher.jpg}
+    - {name: "IKA T18 homogenizer", img: ika-t18.jpg}
+    - {name: "Ultrasonic homogenizer", img: ultrasonic.jpg}
+    - {name: "Pot mill (Shimpo PTA-01)", img: pot-mill.jpg}
+    - {name: "Vacuum filtration manifold, EZ-Fit pump set", img: filtration.jpg}
+    - {name: "Mortars", img: mortars.jpg}
+    - {name: "Sieves", img: sieves.jpg}
+    - {name: "Soil auger and sampler set", img: soil-auger.jpg}
 - cat: {en: Incubation and heating, ja: 培養・加熱, vi: Ủ và gia nhiệt}
   items:
     - {name: "Eyela NDS-520 oven", img: eyela-oven.jpg}
@@ -59,28 +85,6 @@
     - {name: "Thermo Heratherm incubator", img: heratherm.jpg}
     - {name: "TAITEC HB-80 incubator", img: taitec-hb80.jpg}
     - {name: "Dry bath (Yooning)", img: dry-bath.jpg}
-    - {name: "Temperature-controlled shaker", img: shaker.jpg}
-    - {name: "DLAB SK-L180E shaker", img: dlab-skl180e.jpg}
-    - {name: "Bio Craft BC-740 labo shaker", img: labo-shaker-bc740.jpg}
     - {name: "IKA RH basic 1 hotplate stirrer", img: rh-basic.jpg}
     - {name: "Thermolyne Cimarec 2 hotplate stirrer", img: cimarec2.jpg}
     - {name: "Hotplate and digestion tubes (AS ONE EC-1200N)", img: hotplate.jpg}
-- cat: {en: Cold storage, ja: 低温保存, vi: Bảo quản lạnh}
-  items:
-    - {name: "Panasonic cooler (0–4 °C)", img: panasonic-cooler.jpg}
-    - {name: "Nihon freezer (−26 °C)", img: nihon-26.jpg}
-    - {name: "Nihon 150 L bio-showcase (4 °C)", img: bio-showcase.jpg}
-    - {name: "Nihon Freezer bio-showcase, non-CFC refrigerator (LKUV-1613HC)", img: lkuv-1613hc.jpg}
-    - {name: "Panasonic ultra-low freezer (−85 °C)", img: panasonic-85.jpg}
-    - {name: "Cryogenic tanks", img: cryo.jpg}
-- cat: {en: Sterile work and safety, ja: 無菌操作・安全, vi: Thao tác vô trùng và an toàn}
-  items:
-    - {name: "Esco AC2-4N7 biosafety cabinet", img: esco-bsc.jpg}
-    - {name: "ALP 2346A autoclave", img: autoclave.jpg}
-    - {name: "Clean bench (CT-900UVAX)", img: clean-bench.jpg}
-    - {name: "Clean box", img: clean-box.jpg}
-    - {name: "Dust-proof booth", img: dust-booth.jpg}
-    - {name: "Vacuum drying oven", img: vacuum-oven.jpg}
-    - {name: "Vacuum desiccator and pump", img: vacuum-desiccator.jpg}
-    - {name: "Auto-dry desiccator", img: auto-desiccator.jpg}
-    - {name: "APC Smart-UPS 1000", img: ups.jpg}
