@@ -46,6 +46,9 @@
 - cat: {en: Drying and desiccation, ja: 乾燥・デシケーター, vi: Sấy khô và hút ẩm}
   items:
     - {name: "Eyela FDU-2110 freeze dryer", img: freeze-dryer.jpg}
+    - {name: "Eyela NDS-520 oven", img: eyela-oven.jpg}
+    - {name: "AS ONE KM-600 oven", img: asone-oven.jpg}
+    - {name: "ETTAS KM-450V oven", img: ettas-km450v.jpg}
     - {name: "Vacuum drying oven", img: vacuum-oven.jpg}
     - {name: "Vacuum desiccator and pump", img: vacuum-desiccator.jpg}
     - {name: "Auto-dry desiccator", img: auto-desiccator.jpg}
@@ -76,9 +79,6 @@
     - {name: "Soil auger and sampler set", img: soil-auger.jpg}
 - cat: {en: Incubation and heating, ja: 培養・加熱, vi: Ủ và gia nhiệt}
   items:
-    - {name: "Eyela NDS-520 oven", img: eyela-oven.jpg}
-    - {name: "AS ONE KM-600 oven", img: asone-oven.jpg}
-    - {name: "ETTAS KM-450V oven", img: ettas-km450v.jpg}
     - {name: "Hydrothermal autoclave reactors", img: autoclave-reactors.jpg}
     - {name: "Programmable furnace", img: furnace.jpg}
     - {name: "Low-temperature incubator", img: low-incubator.jpg}
