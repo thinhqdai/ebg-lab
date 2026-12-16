@@ -57,7 +57,7 @@
   items:
     - {name: "Quantom centrifuge", img: quantom-centrifuge.jpg}
     - {name: "Kubota 5200 centrifuge", img: kubota-5200.jpg}
-    - {name: "Kubota microtube centrifuge 3250 (with refrigerator)", img: kubota-micro.jpg}
+    - {name: "Kubota microtube centrifuge 3520 (with refrigerator)", img: kubota-micro.jpg}
     - {name: "IKA G-L microtube centrifuge", img: ika-gl.jpg}
     - {name: "AS ONE HSC-12000 centrifuge", img: asone-hsc12000.jpg}
     - {name: "Optima OS-100B centrifuge", img: optima-os100b.jpg}
