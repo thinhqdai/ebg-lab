@@ -7,6 +7,7 @@
     - {name: "Fluorescence microscope", img: fluor-microscope.jpg}
     - {name: "Biological microscope", img: bio-microscope.jpg}
     - {name: "Stereo microscope (60×)", img: stereo-microscope.jpg}
+    - {name: "Quantom Tx microbial cell counter", img: quantom-tx.jpg}
 - cat: {en: PCR and molecular biology, ja: PCR・分子生物学, vi: PCR và sinh học phân tử}
   items:
     - {name: "Roche LightCycler 96 real-time PCR", img: lightcycler96.jpg}
@@ -56,7 +57,7 @@
   items:
     - {name: "Quantom centrifuge", img: quantom-centrifuge.jpg}
     - {name: "Kubota 5200 centrifuge", img: kubota-5200.jpg}
-    - {name: "Kubota microtube centrifuge", img: kubota-micro.jpg}
+    - {name: "Kubota microtube centrifuge 3250 (with refrigerator)", img: kubota-micro.jpg}
     - {name: "IKA G-L microtube centrifuge", img: ika-gl.jpg}
     - {name: "AS ONE HSC-12000 centrifuge", img: asone-hsc12000.jpg}
     - {name: "Optima OS-100B centrifuge", img: optima-os100b.jpg}
@@ -67,7 +68,6 @@
     - {name: "Bio Craft BC-740 labo shaker", img: labo-shaker-bc740.jpg}
 - cat: {en: Sample preparation, ja: 試料調製, vi: Chuẩn bị mẫu}
   items:
-    - {name: "Quantom Tx microbial cell counter", img: quantom-tx.jpg}
     - {name: "Shimadzu MHP-1 mini hand press (KBr pellets for FT-IR)", img: mhp-1.jpg}
     - {name: "Bead crusher (Taitec μT-01N)", img: bead-crusher.jpg}
     - {name: "IKA T18 homogenizer", img: ika-t18.jpg}
