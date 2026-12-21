@@ -3,42 +3,18 @@
 <section class="band page"><div class="wrap">
   <h1>{{ .Title }}</h1>
   <p class="lead">{{ i18n "labSpace" }}: IDEC-314, IDEC-311 (darkroom), IDEC-E011</p>
-  {{ $hasImg := false }}{{ range .Site.Data.equipment }}{{ range .items }}{{ if and (reflect.IsMap .) .img }}{{ $hasImg = true }}{{ end }}{{ end }}{{ end }}
-  {{ if $hasImg }}<p class="hint">{{ i18n "eqHint" }}</p>{{ end }}
   <div class="equip">
   {{ range .Site.Data.equipment }}
-    <section><h2>{{ partial "loc.html" (dict "v" .cat "lang" $lang) }}</h2><ul>
+    <section><h2>{{ partial "loc.html" (dict "v" .cat "lang" $lang) }}</h2>
+    <ul class="eqgrid">
     {{ range .items }}
       {{ if reflect.IsMap . }}
-        {{ if .img }}<li class="eq has-img" tabindex="0">{{ .name }} <span class="cam" aria-hidden="true"></span><span class="eq-pop"><img src="{{ print "img/equipment/" .img | relURL }}" alt="{{ .name }}" loading="lazy"><span>{{ .name }}</span></span></li>
-        {{ else }}<li>{{ .name }}</li>{{ end }}
-      {{ else }}<li>{{ . }}</li>{{ end }}
+        {{ if .img }}<li class="eqc"><figure><img src="{{ print "img/equipment/" .img | relURL }}" alt="{{ .name }}" loading="lazy"><figcaption>{{ .name }}</figcaption></figure></li>
+        {{ else }}<li class="eqt">{{ .name }}</li>{{ end }}
+      {{ else }}<li class="eqt">{{ . }}</li>{{ end }}
     {{ end }}
     </ul></section>
   {{ end }}
   </div>
 </div></section>
-<script>
-/* One equipment photo at a time. Mouse: shows on hover. Touch or keyboard: tap/Enter opens it and
-   closes the one before; tapping outside (or the photo itself) or pressing Esc closes it. */
-(()=>{const head=document.querySelector('.top'),items=[...document.querySelectorAll('.eq.has-img')];
-const shade=document.createElement('div');shade.className='eq-shade';document.body.appendChild(shade);
-const touch=matchMedia('(hover: none)');
-function place(li){const pop=li.querySelector('.eq-pop');li.classList.remove('below');if(touch.matches)return;
-pop.style.visibility='hidden';pop.style.display='block';
-const im=pop.querySelector('img'),h=(im&&im.complete&&im.naturalHeight)?pop.offsetHeight:400;
-const top=li.getBoundingClientRect().top-h-8,limit=head?head.getBoundingClientRect().bottom+4:4;
-pop.style.display='';pop.style.visibility='';if(top<limit)li.classList.add('below')}
-function closeAll(){items.forEach(i=>i.classList.remove('open'));shade.classList.remove('on')}
-function open(li){closeAll();place(li);li.classList.add('open');if(touch.matches)shade.classList.add('on')}
-items.forEach(li=>{
-  li.addEventListener('mouseenter',()=>{if(!touch.matches){closeAll();place(li)}});
-  li.addEventListener('click',e=>{e.stopPropagation();li.classList.contains('open')?closeAll():open(li)});
-  li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.classList.contains('open')?closeAll():open(li)}});
-  li.addEventListener('blur',e=>{if(!li.contains(e.relatedTarget)&&li.classList.contains('open'))closeAll()});
-});
-shade.addEventListener('click',closeAll);document.addEventListener('click',closeAll);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-})();
-</script>
 {{ end }}
