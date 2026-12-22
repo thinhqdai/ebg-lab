@@ -156,6 +156,6 @@ th{color:var(--mute);font-weight:500}
 /* animated ecosystem picture: photo background, canvas (js/eco.js), then SVG labels */
 .eco{position:relative;overflow:hidden}.eco canvas,.eco svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .eco .lb{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:21px;font-weight:600;fill:#2b4252;stroke:#fff;stroke-opacity:.55;stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
-.eco .lb.w{fill:#fff;stroke:#3f6f7e;stroke-opacity:.5}
-.eco .ion text{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:18px;font-weight:600;fill:#fff}.eco .ion .q{font-size:12.5px}
+.eco .lb.b{fill:#1f679c;stroke-opacity:.75}.eco .lb.w{fill:#fff;stroke:#3f6f7e;stroke-opacity:.5}
+.eco .ion text{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:18px;font-weight:600;fill:#fff}.eco .ion .q{font-size:13.5px;fill:#2b4252}
 @media(max-width:600px){.eco .lb{font-size:25px;stroke-width:4px}.eco .ion text{font-size:20px}.eco .ion .q{font-size:15px}}

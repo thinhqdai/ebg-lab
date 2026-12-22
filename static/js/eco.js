@@ -76,6 +76,19 @@
     /* water in front of the hull */
     c.fillStyle = 'rgba(146,216,229,.62)'; c.beginPath(); c.moveTo(x - 94, surf(x - 94, t)); for (let i = -94; i <= 94; i += 4) c.lineTo(x + i, surf(x + i, t)); for (let i = 94; i >= -94; i -= 4) c.lineTo(x + i, surf(x + i, t) + 13 * (1 - (i / 94) ** 2)); c.closePath(); c.fill(); };
 
+  /* ---- eDNA under the boat: simple right-handed two-strand model that bends with the waves */
+  const dna = t => { const L = 150, R = 14.7, n = 120, g = 2.45, X = i => -L / 2 + L * i / n, ph = i => TAU * 3 * i / n + .5 - t * .35;
+    const bend = x => big * (6 * Math.sin(x / 34 - t * 1.05) + 2.4 * Math.sin(x / 17 - t * 1.6 + 1)), slope = x => (bend(x + 1) - bend(x - 1)) / 2;
+    const at = (i, h) => { const x = X(i), a = Math.atan(slope(x)); return [x - h * Math.sin(a), bend(x) + h * Math.cos(a)]; };
+    const strand = (o, near, col, w, al) => { c.strokeStyle = col; c.lineWidth = w; c.globalAlpha = al; c.beginPath(); let pen = false;
+      for (let i = 0; i <= n; i++) { const a = ph(i) + o; if (Math.sin(a) >= -.03 === near) { const p = at(i, R * Math.cos(a)); pen ? c.lineTo(...p) : c.moveTo(...p); pen = true; } else pen = false; } c.stroke(); c.globalAlpha = 1; };
+    const S = [[0, '#3f7fae'], [g, '#e08a5c']];
+    c.save(); c.translate(725 + 7 * big * Math.sin(t * .5), 408 + 4 * big * Math.sin(t * 1.05 - 1)); c.rotate(.157 + .06 * Math.sin(t * .7)); c.lineCap = 'round'; c.lineJoin = 'round';
+    S.forEach(([o, col]) => strand(o, false, col, 3.4, .62));
+    for (let k = 0; k <= 30; k++) { const i = n * k / 30, y1 = R * Math.cos(ph(i)), y2 = R * Math.cos(ph(i) + g); if (Math.abs(y1 - y2) < R * .35) continue;
+      const m = at(i, (y1 + y2) / 2); c.lineWidth = 2.1; for (const [y, col] of [[y1, '#b9d9e8'], [y2, '#f6cfb4']]) { c.strokeStyle = col; c.beginPath(); c.moveTo(...at(i, y)); c.lineTo(...m); c.stroke(); } }
+    S.forEach(([o, col]) => strand(o, true, col, 3.4, 1)); c.restore(); };
+
   /* ---- plastic: intact at one end, breaking into cells at the other, which shed drifting fragments */
   const bottle = new Path2D('M-46 -5.5 L-39 -5.5 L-39 -7 L-36 -7 L-36 -5 C-28 -6 -26 -13 -17 -13 L-8 -13 Q-5 -11 -2 -13 L10 -13 Q13 -11 16 -13 L38 -13 Q44 -12 44 -6 L44 6 Q44 12 38 13 L16 13 Q13 11 10 13 L-2 13 Q-5 11 -8 13 L-17 13 C-26 13 -28 6 -36 5 L-36 7 L-39 7 L-39 5.5 L-46 5.5 Z');
   const bag = new Path2D('M-34 -10 C-42 -24 -30 -31 -24 -21 L-21 -15 Q-12 -12 -3 -15 L0 -21 C6 -31 18 -24 10 -10 C17 2 20 18 13 32 Q0 37 -12 33 Q-24 37 -37 31 C-43 16 -41 2 -34 -10 Z M-30 -12 L-25 -14 L-28 -20 C-31 -23 -34 -19 -30 -12 Z M6 -12 L1 -14 L4 -20 C7 -23 10 -19 6 -12 Z');
@@ -106,7 +119,7 @@
   const draw = t => { const k = cv.width / W; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = 'round'; c.lineCap = 'butt';
     sea(t);
     weeds.forEach(b => weed(b, t)); fish.forEach(f => swim(f, t));
-    boat(t); items.forEach(o => plastic(o, t)); bits.forEach(b => bit(b, t)); crab(395, 500, 570, 1.12, 0, t); crab(985, 1112, 566, .95, 2.4, t); };
+    dna(t); boat(t); items.forEach(o => plastic(o, t)); bits.forEach(b => bit(b, t)); crab(395, 500, 570, 1.12, 0, t); crab(985, 1112, 566, .95, 2.4, t); };
   const size = () => { big = cv.clientWidth < 600 ? 1.3 : 1; const w = Math.min(2100, Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1))); if (w && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H / W); } };
   let on = false, raf = 0, T = 20, last = 0;
   const loop = n => { raf = 0; if (!on || still.matches) return; if (n - last > 15) { T += Math.min(.1, (n - last) / 1000) * SPEED; last = n; draw(T); } raf = requestAnimationFrame(loop); };
