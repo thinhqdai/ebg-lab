@@ -2,7 +2,8 @@
    Coordinates are in the picture's own 1400 x 645 units. The background photo and the SVG labels are separate. */
 (() => {
   const cv = document.querySelector('.eco canvas'); if (!cv) return;
-  const c = cv.getContext('2d'), W = 1400, H = 645, SEA = 212, TAU = Math.PI * 2;
+  const c = cv.getContext('2d'), W = 1400, H = 645, SEA = 212, TAU = Math.PI * 2, SPEED = 1.6;
+  let big = 1; /* >1 on phones: wider movement and larger animals */
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let seed = 7; const rnd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); };
   const surf = (x, t) => SEA + 2 * Math.sin(x / 41 + .4 + t * .7) + 1.1 * Math.sin(x / 17 - t * .9);
@@ -17,70 +18,73 @@
   clump(1222, 375, 78, 4, G); clump(1292, 376, 102, 5, G, 8); clump(1366, 374, 80, 4, G);
   const weed = (b, t) => { const N = 14, L = [], R = [], M = [];
     for (let i = 0; i <= N; i++) { const s = i / N, q = Math.pow(s, 1.7);
-      const sway = (Math.sin(t * b.sp + b.ph - s * 1.9) * .13 + Math.sin(t * .43 + b.ph * 2) * .06) * b.h * q;
+      const sway = (Math.sin(t * b.sp + b.ph - s * 1.9) * .19 + Math.sin(t * .43 + b.ph * 2) * .08) * b.h * q * big;
       const x = b.x + b.lean * q + sway + Math.sin(s * 5 + b.ph) * 1.6 * s, y = b.y - b.h * s * (1 - .06 * q), w = b.w * .5 * Math.sin(Math.PI * Math.min(1, .2 + s * .8)) ** .7;
       L.push([x - w, y]); R.unshift([x + w, y]); M.push([x, y]); }
     c.globalAlpha = b.a; c.fillStyle = b.col; c.beginPath(); [...L, ...R].forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fill();
     c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = .8; c.beginPath(); M.slice(0, -2).forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.globalAlpha = 1; };
 
   /* ---- fish: patrol a stretch of water and turn round at each end */
-  const fish = [[590, 700, 300, 13, .046, '#c0b48f', 0], [905, 985, 254, 11, .085, '#a9bcc0', 2], [1130, 1370, 248, 16, .046, '#c9b48b', 1], [1150, 1345, 281, 11, .058, '#aebfc4', 3.4], [1165, 1380, 306, 12, .052, '#b5c3bb', 5]];
-  const swim = ([x0, x1, y, r, v, col, ph], t) => { const a = t * v * TAU * .6 + ph, x = (x0 + x1) / 2 + (x1 - x0) / 2 * Math.sin(a), d = Math.cos(a), f = Math.max(-1, Math.min(1, d * 4)), beat = Math.sin(t * 5.2 + ph) * (.35 + .65 * Math.abs(d));
-    c.save(); c.translate(x, y + 3.5 * Math.sin(t * .8 + ph)); c.scale(Math.abs(f) < .16 ? .16 * (f < 0 ? -1 : 1) : f, 1); c.fillStyle = col;
-    c.beginPath(); c.moveTo(-r * .85, 0); c.lineTo(-r * 1.6, -r * .5 + beat * r * .2); c.quadraticCurveTo(-r * 1.3, beat * r * .15, -r * 1.55, r * .5 + beat * r * .2); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(-r * .3, -r * .38); c.quadraticCurveTo(r * .1, -r * .78, r * .42, -r * .34); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(r * 1.15, 0); c.bezierCurveTo(r * .6, -r * .62, -r * .4, -r * .5, -r, 0); c.bezierCurveTo(-r * .4, r * .5, r * .6, r * .58, r * 1.15, 0); c.fill();
+  const fish = [[590, 672, 338, 16, .085, '#e3a65c', '#a8672c', 0], [826, 948, 326, 14, .080, '#f1f5f3', '#5d7d8a', 2], [1150, 1366, 246, 22, .070, '#e9a154', '#a5622a', 1], [1172, 1352, 288, 15, .088, '#f3f6f4', '#5d7d8a', 3.4], [1165, 1372, 330, 18, .064, '#e08f78', '#96513f', 5]];
+  const swim = ([x0, x1, y, r0, v, col, edge, ph], t) => { const r = r0 * big, a = t * v * TAU * .6 + ph, x = (x0 + x1) / 2 + (x1 - x0) / 2 * Math.sin(a), d = Math.cos(a), f = Math.max(-1, Math.min(1, d * 4)), beat = Math.sin(t * 5.2 + ph) * (.35 + .65 * Math.abs(d));
+    c.save(); c.translate(x, y + 5 * Math.sin(t * .8 + ph)); c.scale(Math.abs(f) < .16 ? .16 * (f < 0 ? -1 : 1) : f, 1); c.fillStyle = col;
+    c.beginPath(); c.moveTo(-r * .85, 0); c.lineTo(-r * 1.6, -r * .5 + beat * r * .42); c.quadraticCurveTo(-r * 1.3, beat * r * .15, -r * 1.55, r * .5 + beat * r * .42); c.closePath(); c.strokeStyle = edge; c.lineWidth = 1.3; c.stroke(); c.fill();
+    c.beginPath(); c.moveTo(-r * .3, -r * .38); c.quadraticCurveTo(r * .1, -r * .78, r * .42, -r * .34); c.closePath(); c.stroke(); c.fill();
+    c.beginPath(); c.moveTo(r * 1.15, 0); c.bezierCurveTo(r * .6, -r * .62, -r * .4, -r * .5, -r, 0); c.bezierCurveTo(-r * .4, r * .5, r * .6, r * .58, r * 1.15, 0); c.stroke(); c.fill();
     c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.moveTo(r, .1 * r); c.bezierCurveTo(r * .5, r * .5, -r * .4, r * .42, -r * .9, .04 * r); c.bezierCurveTo(-r * .3, r * .16, r * .4, r * .18, r, r * .1); c.fill();
-    c.strokeStyle = 'rgba(60,80,85,.35)'; c.lineWidth = .8; c.beginPath(); c.arc(r * .45, 0, r * .36, -1, 1); c.stroke();
+    c.strokeStyle = edge; c.lineWidth = 1; c.beginPath(); c.arc(r * .45, 0, r * .36, -1, 1); c.stroke();
     c.fillStyle = '#3c4f55'; c.beginPath(); c.arc(r * .82, -r * .1, r * .075 + .3, 0, TAU); c.fill(); c.restore(); };
 
   /* ---- research boat with a water sampler */
-  const boat = t => { const x = 800 + 9 * Math.sin(t * .16), y = surf(x, t) + 1.4 * Math.sin(t * .9), roll = .022 * Math.sin(t * .75 + .5);
-    const sx = x + 57, len = 82, sw = Math.sin(t * .6) * .05, ex = sx + Math.sin(sw) * len, ey = y - 6 + Math.cos(sw) * len;
+  const boat = t => { const K = 1.3, x = 800 + 34 * Math.sin(t * .24), y = surf(x, t) + 3 * big * Math.sin(t * 1.1), roll = .05 * big * Math.sin(t * .95 + .5);
+    const sx = x + 57 * K, len = 78, sw = Math.sin(t * .8) * .12, ex = sx + Math.sin(sw) * len, ey = y - 4 + Math.cos(sw) * len;
     c.strokeStyle = '#5d7480'; c.lineWidth = 1.1; c.beginPath(); c.moveTo(sx, y - 8); c.quadraticCurveTo(sx + 2, y + 34, ex, ey); c.stroke();
     c.save(); c.translate(ex, ey); c.rotate(-sw * 1.5); c.fillStyle = '#e9eff0'; c.strokeStyle = '#6f8791'; c.beginPath(); c.roundRect(-4.5, 2, 9, 19, 2); c.fill(); c.stroke(); c.fillStyle = '#7f98a2'; c.fillRect(-3, -1, 6, 3); c.fillStyle = '#a9ccd3'; c.fillRect(-3, 10, 6, 9); c.restore();
-    c.save(); c.translate(x, y); c.rotate(roll);
-    c.fillStyle = '#f5f6f3'; c.strokeStyle = '#8a9aa1'; c.lineWidth = 1;
+    c.save(); c.translate(x, y); c.rotate(roll); c.scale(K, K);
+    c.fillStyle = '#f5f6f3'; c.strokeStyle = '#5f747e'; c.lineWidth = 1.2;
     c.beginPath(); c.moveTo(-32, -13); c.lineTo(-28, -33); c.lineTo(8, -33); c.lineTo(12, -13); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = '#a9c6cf'; c.beginPath(); c.roundRect(-25, -29, 12, 9, 1.5); c.roundRect(-9, -29, 13, 9, 1.5); c.fill();
-    c.fillStyle = '#dfe6e6'; c.fillRect(-31, -36, 42, 3.4);
+    c.fillStyle = '#7fb0c2'; c.beginPath(); c.roundRect(-25, -29, 12, 9, 1.5); c.roundRect(-9, -29, 13, 9, 1.5); c.fill();
+    c.fillStyle = '#dc6b4e'; c.fillRect(-31, -36, 42, 3.4);
     c.strokeStyle = '#7d8e96'; c.beginPath(); c.moveTo(-12, -36); c.lineTo(-12, -52); c.moveTo(30, -12); c.lineTo(30, -46); c.moveTo(50, -13); c.lineTo(50, -24); c.lineTo(58, -24); c.lineTo(58, -8); c.stroke();
-    c.fillStyle = '#d08770'; c.beginPath(); c.moveTo(30, -46); for (let i = 0; i <= 8; i++) c.lineTo(30 + i * 2.6, -46 + i * .55 + Math.sin(t * 4 - i * .7) * i * .22); for (let i = 8; i >= 0; i--) c.lineTo(30 + i * 2.6, -34 - i * .55 + Math.sin(t * 4 - i * .7) * i * .22); c.closePath(); c.fill();
-    c.fillStyle = '#5f7f93'; c.beginPath(); c.moveTo(-64, -17); c.quadraticCurveTo(0, -10, 64, -14); c.lineTo(54, 5); c.quadraticCurveTo(0, 9, -48, 5); c.closePath(); c.fill();
+    c.fillStyle = '#dc6b4e'; c.beginPath(); c.moveTo(30, -46); for (let i = 0; i <= 8; i++) c.lineTo(30 + i * 2.6, -46 + i * .55 + Math.sin(t * 4 - i * .7) * i * .22); for (let i = 8; i >= 0; i--) c.lineTo(30 + i * 2.6, -34 - i * .55 + Math.sin(t * 4 - i * .7) * i * .22); c.closePath(); c.fill();
+    c.fillStyle = '#2f6286'; c.beginPath(); c.moveTo(-64, -17); c.quadraticCurveTo(0, -10, 64, -14); c.lineTo(54, 5); c.quadraticCurveTo(0, 9, -48, 5); c.closePath(); c.fill();
     c.fillStyle = '#f0f3f1'; c.beginPath(); c.moveTo(-64, -17); c.quadraticCurveTo(0, -10, 64, -14); c.lineTo(62.5, -10.5); c.quadraticCurveTo(0, -6.5, -61, -13); c.closePath(); c.fill(); c.restore();
     /* water in front of the hull */
-    c.fillStyle = 'rgba(170,212,214,.62)'; c.beginPath(); c.moveTo(x - 74, surf(x - 74, t)); for (let i = -74; i <= 74; i += 4) c.lineTo(x + i, surf(x + i, t)); for (let i = 74; i >= -74; i -= 4) c.lineTo(x + i, surf(x + i, t) + 11 * (1 - (i / 74) ** 2)); c.closePath(); c.fill(); };
+    c.fillStyle = 'rgba(160,208,212,.6)'; c.beginPath(); c.moveTo(x - 94, surf(x - 94, t)); for (let i = -94; i <= 94; i += 4) c.lineTo(x + i, surf(x + i, t)); for (let i = 94; i >= -94; i -= 4) c.lineTo(x + i, surf(x + i, t) + 13 * (1 - (i / 94) ** 2)); c.closePath(); c.fill(); };
 
   /* ---- plastic: intact at one end, breaking into cells at the other, which shed drifting fragments */
   const bottle = new Path2D('M-46 -5.5 L-39 -5.5 L-39 -7 L-36 -7 L-36 -5 C-28 -6 -26 -13 -17 -13 L-8 -13 Q-5 -11 -2 -13 L10 -13 Q13 -11 16 -13 L38 -13 Q44 -12 44 -6 L44 6 Q44 12 38 13 L16 13 Q13 11 10 13 L-2 13 Q-5 11 -8 13 L-17 13 C-26 13 -28 6 -36 5 L-36 7 L-39 7 L-39 5.5 L-46 5.5 Z');
   const bag = new Path2D('M-34 -10 C-42 -24 -30 -31 -24 -21 L-21 -15 Q-12 -12 -3 -15 L0 -21 C6 -31 18 -24 10 -10 C17 2 20 18 13 32 Q0 37 -12 33 Q-24 37 -37 31 C-43 16 -41 2 -34 -10 Z M-30 -12 L-25 -14 L-28 -20 C-31 -23 -34 -19 -30 -12 Z M6 -12 L1 -14 L4 -20 C7 -23 10 -19 6 -12 Z');
   const items = [
-    { x: 1000, y: 243, rot: .5, path: bottle, box: [-47, -14, 45, 14], e: (x, y) => (x + 14) / 56, col: [150, 196, 212], cells: [] },
-    { x: 1092, y: 246, rot: -.1, path: bag, box: [-44, -32, 22, 38], e: (x, y) => (y + 10 + x * .25) / 46, col: [244, 246, 242], cells: [] }];
+    { x: 1000, y: 238, rot: .5, path: bottle, box: [-47, -14, 45, 14], e: (x, y) => (x + 14) / 56, col: [112, 176, 204], cells: [] },
+    { x: 1100, y: 241, rot: -.1, path: bag, box: [-44, -32, 22, 38], e: (x, y) => (y + 10 + x * .25) / 46, col: [244, 246, 242], cells: [] }];
   const off = document.createElement('canvas').getContext('2d');
   items.forEach(o => { const [a, b, d, e] = o.box, s = 3.6; for (let y = b; y < e; y += s) for (let x = a; x < d; x += s) { if (!off.isPointInPath(o.path, x + s / 2, y + s / 2, 'evenodd')) continue;
       const k = o.e(x, y); o.cells.push({ x: x + s / 2, y: y + s / 2, k, r: rnd(), h: rnd(-16, 14), p: [0, 1, 2, 3].map(i => [(i % 3 ? 1 : -1) * s * rnd(.42, .62), (i < 2 ? -1 : 1) * s * rnd(.42, .62)]) }); }
     o.edge = o.cells.filter(q => q.k > .3 && q.k < 1.05); });
-  const COL = ['#e7efee', '#a9cdd8', '#d9a08c', '#e0c88f', '#9fbfae'];
-  const bits = []; for (let i = 0; i < 150; i++) bits.push({ o: i % 5 < 3 ? 0 : 1, off: rnd(0, 13), life: rnd(9, 14), i: rnd(), dx: rnd(-34, 62), dy: rnd(26, 112), s: rnd(1.5, 3.9), ph: rnd(0, TAU), sp: rnd(-1, 1), n: 3 + (rnd(0, 3) | 0), far: rnd() });
-  const place = (o, t, x, y) => { const r = o.rot + .05 * Math.sin(t * .55 + o.x), C = Math.cos(r), S = Math.sin(r); return [o.x + 3 * Math.sin(t * .4 + o.x) + x * C - y * S, o.y + 2.5 * Math.sin(t * .7 + o.x) + x * S + y * C, r]; };
-  const plastic = (o, t) => { const [x, y, r] = place(o, t, 0, 0), [R, Gc, B] = o.col; c.save(); c.translate(x, y); c.rotate(r);
+  const COL = ['#f4f9f8', '#8cc4d8', '#e08a70', '#ebc569', '#f4f9f8'];
+  const bits = []; for (let i = 0; i < 150; i++) bits.push({ o: i % 5 < 3 ? 0 : 1, off: rnd(0, 13), life: rnd(7, 11), i: rnd(), dx: rnd(-34, 62), dy: rnd(26, 112), s: rnd(1.9, 4.6), ph: rnd(0, TAU), sp: rnd(-1, 1), n: 3 + (rnd(0, 3) | 0), far: rnd() });
+  const Z = 1.2;
+  const place = (o, t, x, y) => { const r = o.rot + .09 * Math.sin(t * .7 + o.x), C = Math.cos(r), S = Math.sin(r); return [o.x + 4 * Math.sin(t * .4 + o.x) + Z * (x * C - y * S), o.y + surf(o.x, t) - SEA + 1.5 * Math.sin(t * .9 + o.x) + Z * (x * S + y * C), r]; };
+  const plastic = (o, t) => { const [x, y, r] = place(o, t, 0, 0), [R, Gc, B] = o.col; c.save(); c.translate(x, y); c.rotate(r); c.scale(Z, Z);
     for (const q of o.cells) { const gone = Math.max(0, (q.k - .12) / .95) + .05 * Math.sin(t * .5 + q.r * 40); if (q.r < gone) continue; const j = Math.max(0, q.k - .3) * 5, l = q.h * Math.min(1, Math.max(0, q.k + .25));
       c.fillStyle = `rgba(${R + l | 0},${Gc + l | 0},${B + l | 0},${q.k < .15 ? .9 : .84})`; c.beginPath(); const g = q.k < .15 ? 1.25 : 1; const u = q.x + j * Math.sin(t * .6 + q.r * 20), w = q.y + j * Math.cos(t * .5 + q.r * 31); q.p.forEach((p, i) => i ? c.lineTo(u + p[0] * g, w + p[1] * g) : c.moveTo(u + p[0] * g, w + p[1] * g)); c.fill(); }
-    c.save(); c.beginPath(); if (o === items[0]) c.rect(-60, -30, 50, 60); else c.rect(-60, -50, 90, 48); c.clip(); c.strokeStyle = 'rgba(82,112,124,.6)'; c.lineWidth = 1; c.stroke(o.path);
-    if (o === items[0]) { c.fillStyle = '#7f9fae'; c.beginPath(); c.roundRect(-47, -6.5, 8, 13, 1.5); c.fill(); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-22, -8); c.lineTo(-9, -9); c.stroke(); }
+    c.save(); c.beginPath(); if (o === items[0]) c.rect(-60, -30, 50, 60); else c.rect(-60, -50, 90, 48); c.clip(); c.strokeStyle = 'rgba(45,84,102,.85)'; c.lineWidth = 1.2; c.stroke(o.path);
+    if (o === items[0]) { c.fillStyle = '#3f7ba0'; c.beginPath(); c.roundRect(-47, -6.5, 8, 13, 1.5); c.fill(); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-22, -8); c.lineTo(-9, -9); c.stroke(); }
     else { c.strokeStyle = 'rgba(120,145,150,.35)'; c.beginPath(); c.moveTo(-26, -9); c.lineTo(-29, 12); c.moveTo(-12, -9); c.lineTo(-13, 12); c.moveTo(1, -9); c.lineTo(4, 12); c.stroke(); }
-    c.restore(); c.restore(); };
+    c.restore(); c.restore();
+    /* water line across the item */
+    c.strokeStyle = 'rgba(244,250,247,.85)'; c.lineWidth = 1.8; c.beginPath(); for (let i = -62; i <= 62; i += 4) c.lineTo(o.x + i, surf(o.x + i, t)); c.stroke(); };
   const bit = (b, t) => { const o = items[b.o], u = ((t + b.off) / b.life) % 1, q = o.edge[(b.i * o.edge.length) | 0], [x, y] = place(o, t, q.x, q.y), g = 1 - (1 - u) ** 1.6;
-    const px = x + b.dx * g * (b.far > .75 ? 1.9 : 1) + 5 * Math.sin(t * .5 + b.ph) * u, py = Math.min(y + b.dy * u ** 1.15 + 3 * Math.sin(t * .7 + b.ph * 2) * u, 388), s = b.s * (1 - .5 * u);
-    c.globalAlpha = Math.min(1, u * 9, (1 - u) * 4) * .92; c.fillStyle = b.o ? COL[b.ph * 9 % 5 | 0] : COL[(b.ph * 7 % 2 | 0)]; c.save(); c.translate(px, py); c.rotate(b.ph + b.sp * t * .5); c.beginPath(); for (let i = 0; i < b.n; i++) { const a = i / b.n * TAU, m = s * (i % 2 ? .75 : 1.15); i ? c.lineTo(m * Math.cos(a), m * Math.sin(a)) : c.moveTo(m, 0); } c.closePath(); c.fill(); c.strokeStyle = 'rgba(70,100,112,.35)'; c.lineWidth = .5; c.stroke(); c.restore(); c.globalAlpha = 1; };
+    const px = x + b.dx * g * (b.far > .75 ? 1.9 : 1) + 5 * Math.sin(t * .5 + b.ph) * u, py = Math.min(y + b.dy * u ** 1.15 + 3 * Math.sin(t * .7 + b.ph * 2) * u, 388), s = b.s * (1 - .45 * u) * big;
+    c.globalAlpha = Math.min(1, u * 9, (1 - u) * 4) * .92; c.fillStyle = b.o ? COL[b.ph * 9 % 5 | 0] : COL[(b.ph * 7 % 2 | 0)]; c.save(); c.translate(px, py); c.rotate(b.ph + b.sp * t * .5); c.beginPath(); for (let i = 0; i < b.n; i++) { const a = i / b.n * TAU, m = s * (i % 2 ? .75 : 1.15); i ? c.lineTo(m * Math.cos(a), m * Math.sin(a)) : c.moveTo(m, 0); } c.closePath(); c.fill(); c.strokeStyle = 'rgba(45,84,102,.55)'; c.lineWidth = .6; c.stroke(); c.restore(); c.globalAlpha = 1; };
 
   const draw = t => { const k = cv.width / W; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = 'round';
-    weeds.forEach(b => b.a < 1 && weed(b, t)); fish.forEach(f => swim(f, t)); weeds.forEach(b => b.a === 1 && weed(b, t));
+    weeds.forEach(b => weed(b, t)); fish.forEach(f => swim(f, t));
     boat(t); items.forEach(o => plastic(o, t)); bits.forEach(b => bit(b, t)); };
-  const size = () => { const w = Math.min(2100, Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1))); if (w && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H / W); } };
+  const size = () => { big = cv.clientWidth < 600 ? 1.3 : 1; const w = Math.min(2100, Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1))); if (w && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H / W); } };
   let on = false, raf = 0, T = 20, last = 0;
-  const loop = n => { raf = 0; if (!on || still.matches) return; if (n - last > 30) { T += Math.min(.1, (n - last) / 1000); last = n; draw(T); } raf = requestAnimationFrame(loop); };
+  const loop = n => { raf = 0; if (!on || still.matches) return; if (n - last > 15) { T += Math.min(.1, (n - last) / 1000) * SPEED; last = n; draw(T); } raf = requestAnimationFrame(loop); };
   const go = () => { if (!raf && on && !still.matches) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   window.ecoFrame = t => { size(); draw(t); };
   new ResizeObserver(() => { size(); draw(T); }).observe(cv);
