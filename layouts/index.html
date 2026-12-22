@@ -7,7 +7,7 @@
     <div class="lead">{{ .Content }}</div>
   </div></div>
   {{ with resources.Get "img/ecosystem.jpg" }}{{ $s := .Resize "800x webp q80" }}{{ $m := .Resize "1400x webp q80" }}{{ $l := .Resize "2400x webp q80" }}
-  <div class="hero-pic"><img src="{{ $m.RelPermalink }}" srcset="{{ $s.RelPermalink }} 800w, {{ $m.RelPermalink }} 1400w, {{ $l.RelPermalink }} 2400w" sizes="100vw" width="{{ .Width }}" height="{{ .Height }}" alt="{{ i18n "mangroveLabel" }}, Microplastics (MPs), Degraded plastic wastes, {{ i18n "sedimentLabel" }}, eDNA, {{ i18n "bacteriaLabel" }}, Pb, As, Cr, Ni, Cu, Cd, Co"></div>{{ end }}
+  <div class="hero-pic eco"><img src="{{ $m.RelPermalink }}" srcset="{{ $s.RelPermalink }} 800w, {{ $m.RelPermalink }} 1400w, {{ $l.RelPermalink }} 2400w" sizes="100vw" width="{{ .Width }}" height="{{ .Height }}" alt="{{ i18n "mangroveLabel" }}, Microplastics (MPs), Degraded plastic wastes, {{ i18n "sedimentLabel" }}, eDNA, {{ i18n "bacteriaLabel" }}, Pb, As, Cr, Ni, Cu, Cd, Co"><canvas aria-hidden="true"></canvas>{{ partial "eco-labels.html" . }}</div><script src="{{ "js/eco.js" | relURL }}?v={{ now.Unix }}" defer></script>{{ end }}
 </section>
 
 <section class="band themes">
