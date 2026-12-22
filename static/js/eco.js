@@ -12,13 +12,13 @@
   const weeds = [];
   const clump = (x, y, h, n, col, w = 7, a = 1) => { for (let i = 0; i < n; i++) { const k = n > 1 ? i / (n - 1) - .5 : 0;
     weeds.push({ x: x + k * w * n * .55, y: y + rnd(-1, 2), h: h * (1 - Math.abs(k) * .55) * rnd(.88, 1.06), w: w * rnd(.85, 1.1), lean: k * h * .42, ph: x * .013 + i * .7, sp: rnd(.75, 1), col: col[i % col.length], a }); } };
-  const G = ['#7fa98a', '#6b9779', '#8fb48f'], O = ['#b19a68', '#a08a5a', '#bda876'], F = ['#6fa3a6', '#7aabab'];
+  const G = ['#5b9470', '#457d5b', '#6fa56f'], O = ['#a98842', '#8f7236', '#b9994f'], F = ['#4f8f93', '#5b9a9b'];
   clump(668, 366, 62, 4, F, 4, .55); clump(900, 362, 58, 4, F, 4, .55); clump(1165, 366, 60, 4, F, 4, .55); clump(1330, 368, 66, 5, F, 4, .55);
-  clump(624, 372, 84, 4, G); clump(722, 374, 72, 4, G, 6); clump(965, 368, 96, 5, G, 8); clump(1112, 373, 66, 5, O, 7);
-  clump(1222, 375, 78, 4, G); clump(1292, 376, 102, 5, G, 8); clump(1366, 374, 80, 4, G);
+  clump(592, 372, 62, 4, O, 6); clump(630, 372, 92, 5, G); clump(716, 374, 70, 4, G, 6); clump(768, 372, 84, 5, G); clump(908, 370, 80, 5, G); clump(962, 368, 100, 5, G, 8); clump(1112, 373, 72, 5, O, 7);
+  clump(1172, 374, 90, 5, G); clump(1224, 376, 76, 4, O); clump(1288, 377, 108, 6, G, 8); clump(1340, 375, 74, 4, O, 6); clump(1378, 374, 94, 5, G);
   const weed = (b, t) => { const N = 14, L = [], R = [], M = [];
     for (let i = 0; i <= N; i++) { const s = i / N, q = Math.pow(s, 1.7);
-      const sway = (Math.sin(t * b.sp + b.ph - s * 1.9) * .19 + Math.sin(t * .43 + b.ph * 2) * .08) * b.h * q * big;
+      const sway = (Math.sin(t * 1.25 * b.sp + b.ph - s * 2.2) * .29 + Math.sin(t * .5 + b.ph * 2) * .1) * b.h * q * big;
       const x = b.x + b.lean * q + sway + Math.sin(s * 5 + b.ph) * 1.6 * s, y = b.y - b.h * s * (1 - .06 * q), w = b.w * .5 * Math.sin(Math.PI * Math.min(1, .2 + s * .8)) ** .7;
       L.push([x - w, y]); R.unshift([x + w, y]); M.push([x, y]); }
     c.globalAlpha = b.a; c.fillStyle = b.col; c.beginPath(); [...L, ...R].forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fill();
