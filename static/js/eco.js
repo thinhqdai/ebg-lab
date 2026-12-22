@@ -100,7 +100,7 @@
       const k = o.e(x, y); o.cells.push({ x: x + s / 2, y: y + s / 2, k, r: rnd(), h: rnd(-16, 14), p: [0, 1, 2, 3].map(i => [(i % 3 ? 1 : -1) * s * rnd(.42, .62), (i < 2 ? -1 : 1) * s * rnd(.42, .62)]) }); }
     o.edge = o.cells.filter(q => q.k > .3 && q.k < 1.05); });
   const COL = ['#f4f9f8', '#8cc4d8', '#e08a70', '#ebc569', '#f4f9f8'];
-  const bits = []; for (let i = 0; i < 150; i++) bits.push({ o: i % 5 < 3 ? 0 : 1, off: rnd(0, 13), life: rnd(7, 11), i: rnd(), dx: rnd(-34, 62), dy: rnd(34, 158), s: rnd(1.9, 4.6), ph: rnd(0, TAU), sp: rnd(-1, 1), n: 3 + (rnd(0, 3) | 0), far: rnd() });
+  const bits = []; for (let i = 0; i < 240; i++) bits.push({ o: i % 5 < 3 ? 0 : 1, off: rnd(0, 17), life: rnd(10, 16), i: rnd(), dx: rnd(-150, 185), dy: rnd(34, 158), s: rnd(1.9, 4.6), ph: rnd(0, TAU), sp: rnd(-1, 1), n: 3 + (rnd(0, 3) | 0), far: rnd() });
   const Z = 1.2;
   const place = (o, t, x, y) => { const r = o.rot + .09 * Math.sin(t * .7 + o.x), C = Math.cos(r), S = Math.sin(r); return [o.x + 4 * Math.sin(t * .4 + o.x) + Z * (x * C - y * S), o.y + surf(o.x, t) - SEA + 1.5 * Math.sin(t * .9 + o.x) + Z * (x * S + y * C), r]; };
   const plastic = (o, t) => { const [x, y, r] = place(o, t, 0, 0), [R, Gc, B] = o.col; c.save(); c.translate(x, y); c.rotate(r); c.scale(Z, Z);
@@ -113,7 +113,7 @@
     /* water line across the item */
     c.strokeStyle = 'rgba(244,250,247,.85)'; c.lineWidth = 1.8; c.beginPath(); for (let i = -62; i <= 62; i += 4) c.lineTo(o.x + i, surf(o.x + i, t)); c.stroke(); };
   const bit = (b, t) => { const o = items[b.o], u = ((t + b.off) / b.life) % 1, q = o.edge[(b.i * o.edge.length) | 0], [x, y] = place(o, t, q.x, q.y), g = 1 - (1 - u) ** 1.6;
-    const px = x + b.dx * g * (b.far > .75 ? 1.9 : 1) + 5 * Math.sin(t * .5 + b.ph) * u, py = Math.min(y + b.dy * u ** 1.15 + 3 * Math.sin(t * .7 + b.ph * 2) * u, 562), s = b.s * (1 - .45 * u) * big;
+    const px = x + b.dx * g * (b.far > .75 ? 1.45 : 1) + 5 * Math.sin(t * .5 + b.ph) * u, py = Math.min(y + b.dy * u ** 1.15 + 3 * Math.sin(t * .7 + b.ph * 2) * u, 562), s = b.s * (1 - .45 * u) * big;
     c.globalAlpha = Math.min(1, u * 9, (1 - u) * 4) * .92; c.fillStyle = b.o ? COL[b.ph * 9 % 5 | 0] : COL[(b.ph * 7 % 2 | 0)]; c.save(); c.translate(px, py); c.rotate(b.ph + b.sp * t * .5); c.beginPath(); for (let i = 0; i < b.n; i++) { const a = i / b.n * TAU, m = s * (i % 2 ? .75 : 1.15); i ? c.lineTo(m * Math.cos(a), m * Math.sin(a)) : c.moveTo(m, 0); } c.closePath(); c.fill(); c.strokeStyle = 'rgba(45,84,102,.55)'; c.lineWidth = .6; c.stroke(); c.restore(); c.globalAlpha = 1; };
 
   const draw = t => { const k = cv.width / W; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = 'round'; c.lineCap = 'butt';
