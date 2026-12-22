@@ -6,7 +6,7 @@
   let big = 1; /* >1 on phones: wider movement and larger animals */
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let seed = 7; const rnd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); };
-  const surf = (x, t) => SEA + 2 * Math.sin(x / 41 + .4 + t * .7) + 1.1 * Math.sin(x / 17 - t * .9);
+  const surf = (x, t) => SEA + big * (3.6 * Math.sin(x / 52 - t * 1.05) + 1.6 * Math.sin(x / 21 - t * 1.7 + 1) + .9 * Math.sin(x / 90 + t * .6));
 
   /* ---- seaweed: each blade bends more towards its tip */
   const weeds = [];
@@ -24,10 +24,11 @@
     c.globalAlpha = b.a; c.fillStyle = b.col; c.beginPath(); [...L, ...R].forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fill();
     c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = .8; c.beginPath(); M.slice(0, -2).forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.globalAlpha = 1; };
 
-  /* ---- fish: patrol a stretch of water and turn round at each end */
-  const fish = [[590, 672, 338, 16, .085, '#e3a65c', '#a8672c', 0], [826, 948, 326, 14, .080, '#f1f5f3', '#5d7d8a', 2], [1150, 1366, 246, 22, .070, '#e9a154', '#a5622a', 1], [1172, 1352, 288, 15, .088, '#f3f6f4', '#5d7d8a', 3.4], [1165, 1372, 330, 18, .064, '#e08f78', '#96513f', 5]];
-  const swim = ([x0, x1, y, r0, v, col, edge, ph], t) => { const r = r0 * big, a = t * v * TAU * .6 + ph, x = (x0 + x1) / 2 + (x1 - x0) / 2 * Math.sin(a), d = Math.cos(a), f = Math.max(-1, Math.min(1, d * 4)), beat = Math.sin(t * 5.2 + ph) * (.35 + .65 * Math.abs(d));
-    c.save(); c.translate(x, y + 5 * Math.sin(t * .8 + ph)); c.scale(Math.abs(f) < .16 ? .16 * (f < 0 ? -1 : 1) : f, 1); c.fillStyle = col;
+  /* ---- fish: swim in flat loops, most of them around the breaking plastic */
+  const fish = [[942, 1218, 284, 27, 20, .062, '#e9a154', '#a5622a', 0], [985, 1185, 302, 15, 15, .078, '#f3f6f4', '#5d7d8a', 2.2], [1010, 1262, 272, 30, 17, .056, '#e08f78', '#96513f', 4], [925, 1125, 292, 20, 13, .085, '#f1f5f3', '#5d7d8a', 5.3],
+    [1205, 1370, 250, 9, 19, .070, '#e3a65c', '#a8672c', 1], [590, 672, 336, 5, 15, .085, '#e3a65c', '#a8672c', 0]];
+  const swim = ([x0, x1, y, ry, r0, v, col, edge, ph], t) => { const r = r0 * big, a = t * v * TAU * .6 + ph, x = (x0 + x1) / 2 + (x1 - x0) / 2 * Math.sin(a), d = Math.cos(a), f = Math.max(-1, Math.min(1, d * 4)), beat = Math.sin(t * 5.2 + ph) * (.35 + .65 * Math.abs(d));
+    c.save(); c.translate(x, y - ry * d + 2 * Math.sin(t * .8 + ph)); c.scale(Math.abs(f) < .16 ? .16 * (f < 0 ? -1 : 1) : f, 1); c.fillStyle = col;
     c.beginPath(); c.moveTo(-r * .85, 0); c.lineTo(-r * 1.6, -r * .5 + beat * r * .42); c.quadraticCurveTo(-r * 1.3, beat * r * .15, -r * 1.55, r * .5 + beat * r * .42); c.closePath(); c.strokeStyle = edge; c.lineWidth = 1.3; c.stroke(); c.fill();
     c.beginPath(); c.moveTo(-r * .3, -r * .38); c.quadraticCurveTo(r * .1, -r * .78, r * .42, -r * .34); c.closePath(); c.stroke(); c.fill();
     c.beginPath(); c.moveTo(r * 1.15, 0); c.bezierCurveTo(r * .6, -r * .62, -r * .4, -r * .5, -r, 0); c.bezierCurveTo(-r * .4, r * .5, r * .6, r * .58, r * 1.15, 0); c.stroke(); c.fill();
@@ -35,8 +36,31 @@
     c.strokeStyle = edge; c.lineWidth = 1; c.beginPath(); c.arc(r * .45, 0, r * .36, -1, 1); c.stroke();
     c.fillStyle = '#3c4f55'; c.beginPath(); c.arc(r * .82, -r * .1, r * .075 + .3, 0, TAU); c.fill(); c.restore(); };
 
+  /* ---- crabs: scuttle sideways, stop, wave a claw */
+  const crab = (x0, x1, y, k, ph, t) => { const u = t * .17 + ph, tri = Math.asin(Math.sin(u)) / (Math.PI / 2), g = Math.sin(u * 5), x = (x0 + x1) / 2 + (x1 - x0) / 2 * (tri + .07 * g), go = .35 + .65 * Math.abs(Math.cos(u * 2.5)), st = t * 7;
+    c.save(); c.translate(x, y); c.scale(k * big ** .5, k * big ** .5); c.fillStyle = 'rgba(90,75,50,.22)'; c.beginPath(); c.ellipse(0, 13, 27, 3.6, 0, 0, TAU); c.fill();
+    c.lineCap = 'round'; c.lineJoin = 'round'; const E = '#8f4636', B = '#cf6f58', lift = Math.abs(Math.sin(st)) * 1.1 * go; c.translate(0, -lift);
+    for (const d of [-1, 1]) for (let i = 0; i < 3; i++) { const w = Math.sin(st + i * 2.1 + (d > 0 ? 1.6 : 0)) * go, kx = d * (18 + i * 1.6), ky = -4 + i * 4 - Math.max(0, w) * 3, fx = d * (25 - i * 3) + w * 3.4, fy = 12 + lift - Math.max(0, w) * 3.5;
+      for (const [col, lw] of [[E, 4], [B, 2.4]]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(d * 10, 2 + i * 1.5); c.lineTo(kx, ky); c.lineTo(fx, fy); c.stroke(); } }
+    for (const d of [-1, 1]) { const w = Math.sin(t * 1.9 + ph + d) * 3.2, cx = d * 21, cy = -16 + w, o = .28 + .24 * Math.sin(t * 3.1 + d + ph);
+      for (const [col, lw] of [[E, 5.4], [B, 3.6]]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(d * 11, -2); c.lineTo(d * 20, -4); c.lineTo(cx, cy + 3); c.stroke(); }
+      c.fillStyle = B; c.strokeStyle = E; c.lineWidth = 1; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy - 2, 6.6, -Math.PI / 2 - d * .35 + o, -Math.PI / 2 - d * .35 - o + TAU); c.closePath(); c.fill(); c.stroke(); }
+    c.fillStyle = B; c.strokeStyle = E; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-15, -3); c.quadraticCurveTo(-10, -10, 0, -10); c.quadraticCurveTo(10, -10, 15, -3); c.quadraticCurveTo(11, 8, 0, 8.5); c.quadraticCurveTo(-11, 8, -15, -3); c.fill(); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.moveTo(-9, -5.5); c.quadraticCurveTo(0, -9, 9, -5.5); c.stroke();
+    for (const d of [-1, 1]) { c.strokeStyle = E; c.lineWidth = 1.5; c.beginPath(); c.moveTo(d * 4, -9); c.lineTo(d * 4.6, -13.5); c.stroke(); c.fillStyle = '#33383a'; c.beginPath(); c.arc(d * 4.6, -14, 1.8, 0, TAU); c.fill(); }
+    c.restore(); };
+
+  /* ---- sea surface: opaque waves over open water, a thin veil in front of the trees */
+  const wave = (x0, x1, t, dy = 0) => { c.beginPath(); for (let x = x0; x <= x1; x += 6) c.lineTo(x, surf(x, t) + dy); };
+  const sea = t => { const g = c.createLinearGradient(0, 205, 0, 234); g.addColorStop(0, '#bcdedf'); g.addColorStop(.5, '#b2d9da'); g.addColorStop(.62, 'rgba(172,213,216,.95)'); g.addColorStop(1, 'rgba(160,206,211,0)');
+    const f = c.createLinearGradient(470, 0, 600, 0); f.addColorStop(0, 'rgba(178,217,218,.42)'); f.addColorStop(1, 'rgba(178,217,218,1)');
+    c.fillStyle = g; wave(600, 1404, t); c.lineTo(1404, 236); c.lineTo(600, 236); c.fill();
+    c.fillStyle = f; wave(-2, 604, t); c.lineTo(600, 222); c.lineTo(-2, 222); c.fill();
+    for (const [dy, a, w] of [[7, .28, 1.6], [13, .16, 1.4]]) { c.strokeStyle = `rgba(255,255,255,${a})`; c.lineWidth = w; c.beginPath(); for (let x = -2; x <= 1404; x += 6) c.lineTo(x, surf(x * 1.07 + dy * 9, t * .8) + dy); c.stroke(); }
+    c.strokeStyle = 'rgba(248,252,250,.92)'; c.lineWidth = 2; wave(-2, 1404, t); c.stroke(); };
+
   /* ---- research boat with a water sampler */
-  const boat = t => { const K = 1.3, x = 800 + 34 * Math.sin(t * .24), y = surf(x, t) + 3 * big * Math.sin(t * 1.1), roll = .05 * big * Math.sin(t * .95 + .5);
+  const boat = t => { const K = 1.3, x = 800 + 34 * Math.sin(t * .24), y = surf(x, t) + 1.5 * big * Math.sin(t * 1.1), roll = .05 * big * Math.sin(t * .95 + .5);
     const sx = x + 57 * K, len = 78, sw = Math.sin(t * .8) * .12, ex = sx + Math.sin(sw) * len, ey = y - 4 + Math.cos(sw) * len;
     c.strokeStyle = '#5d7480'; c.lineWidth = 1.1; c.beginPath(); c.moveTo(sx, y - 8); c.quadraticCurveTo(sx + 2, y + 34, ex, ey); c.stroke();
     c.save(); c.translate(ex, ey); c.rotate(-sw * 1.5); c.fillStyle = '#e9eff0'; c.strokeStyle = '#6f8791'; c.beginPath(); c.roundRect(-4.5, 2, 9, 19, 2); c.fill(); c.stroke(); c.fillStyle = '#7f98a2'; c.fillRect(-3, -1, 6, 3); c.fillStyle = '#a9ccd3'; c.fillRect(-3, 10, 6, 9); c.restore();
@@ -56,8 +80,8 @@
   const bottle = new Path2D('M-46 -5.5 L-39 -5.5 L-39 -7 L-36 -7 L-36 -5 C-28 -6 -26 -13 -17 -13 L-8 -13 Q-5 -11 -2 -13 L10 -13 Q13 -11 16 -13 L38 -13 Q44 -12 44 -6 L44 6 Q44 12 38 13 L16 13 Q13 11 10 13 L-2 13 Q-5 11 -8 13 L-17 13 C-26 13 -28 6 -36 5 L-36 7 L-39 7 L-39 5.5 L-46 5.5 Z');
   const bag = new Path2D('M-34 -10 C-42 -24 -30 -31 -24 -21 L-21 -15 Q-12 -12 -3 -15 L0 -21 C6 -31 18 -24 10 -10 C17 2 20 18 13 32 Q0 37 -12 33 Q-24 37 -37 31 C-43 16 -41 2 -34 -10 Z M-30 -12 L-25 -14 L-28 -20 C-31 -23 -34 -19 -30 -12 Z M6 -12 L1 -14 L4 -20 C7 -23 10 -19 6 -12 Z');
   const items = [
-    { x: 1000, y: 238, rot: .5, path: bottle, box: [-47, -14, 45, 14], e: (x, y) => (x + 14) / 56, col: [112, 176, 204], cells: [] },
-    { x: 1100, y: 241, rot: -.1, path: bag, box: [-44, -32, 22, 38], e: (x, y) => (y + 10 + x * .25) / 46, col: [244, 246, 242], cells: [] }];
+    { x: 1000, y: 231, rot: .5, path: bottle, box: [-47, -14, 45, 14], e: (x, y) => (x + 14) / 56, col: [112, 176, 204], cells: [] },
+    { x: 1100, y: 233, rot: -.1, path: bag, box: [-44, -32, 22, 38], e: (x, y) => (y + 10 + x * .25) / 46, col: [244, 246, 242], cells: [] }];
   const off = document.createElement('canvas').getContext('2d');
   items.forEach(o => { const [a, b, d, e] = o.box, s = 3.6; for (let y = b; y < e; y += s) for (let x = a; x < d; x += s) { if (!off.isPointInPath(o.path, x + s / 2, y + s / 2, 'evenodd')) continue;
       const k = o.e(x, y); o.cells.push({ x: x + s / 2, y: y + s / 2, k, r: rnd(), h: rnd(-16, 14), p: [0, 1, 2, 3].map(i => [(i % 3 ? 1 : -1) * s * rnd(.42, .62), (i < 2 ? -1 : 1) * s * rnd(.42, .62)]) }); }
@@ -79,9 +103,10 @@
     const px = x + b.dx * g * (b.far > .75 ? 1.9 : 1) + 5 * Math.sin(t * .5 + b.ph) * u, py = Math.min(y + b.dy * u ** 1.15 + 3 * Math.sin(t * .7 + b.ph * 2) * u, 388), s = b.s * (1 - .45 * u) * big;
     c.globalAlpha = Math.min(1, u * 9, (1 - u) * 4) * .92; c.fillStyle = b.o ? COL[b.ph * 9 % 5 | 0] : COL[(b.ph * 7 % 2 | 0)]; c.save(); c.translate(px, py); c.rotate(b.ph + b.sp * t * .5); c.beginPath(); for (let i = 0; i < b.n; i++) { const a = i / b.n * TAU, m = s * (i % 2 ? .75 : 1.15); i ? c.lineTo(m * Math.cos(a), m * Math.sin(a)) : c.moveTo(m, 0); } c.closePath(); c.fill(); c.strokeStyle = 'rgba(45,84,102,.55)'; c.lineWidth = .6; c.stroke(); c.restore(); c.globalAlpha = 1; };
 
-  const draw = t => { const k = cv.width / W; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = 'round';
+  const draw = t => { const k = cv.width / W; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = 'round'; c.lineCap = 'butt';
+    sea(t);
     weeds.forEach(b => weed(b, t)); fish.forEach(f => swim(f, t));
-    boat(t); items.forEach(o => plastic(o, t)); bits.forEach(b => bit(b, t)); };
+    boat(t); items.forEach(o => plastic(o, t)); bits.forEach(b => bit(b, t)); crab(395, 500, 397, 1.12, 0, t); crab(985, 1112, 393, .95, 2.4, t); };
   const size = () => { big = cv.clientWidth < 600 ? 1.3 : 1; const w = Math.min(2100, Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1))); if (w && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H / W); } };
   let on = false, raf = 0, T = 20, last = 0;
   const loop = n => { raf = 0; if (!on || still.matches) return; if (n - last > 15) { T += Math.min(.1, (n - last) / 1000) * SPEED; last = n; draw(T); } raf = requestAnimationFrame(loop); };
