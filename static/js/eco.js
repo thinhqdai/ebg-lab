@@ -77,7 +77,7 @@
     c.fillStyle = 'rgba(146,216,229,.62)'; c.beginPath(); c.moveTo(x - 94, surf(x - 94, t)); for (let i = -94; i <= 94; i += 4) c.lineTo(x + i, surf(x + i, t)); for (let i = 94; i >= -94; i -= 4) c.lineTo(x + i, surf(x + i, t) + 13 * (1 - (i / 94) ** 2)); c.closePath(); c.fill(); };
 
   /* ---- eDNA under the boat: simple right-handed two-strand model that bends with the waves */
-  const dna = t => { const L = 150, R = 14.7, n = 120, g = 2.45, X = i => -L / 2 + L * i / n, ph = i => TAU * 3 * i / n + .5 - t * .35;
+  const dna = t => { const L = 75, R = 14.7, n = 60, g = 2.45, X = i => -L / 2 + L * i / n, ph = i => TAU * 1.5 * i / n + .5 - t * .35;
     const bend = x => big * (6 * Math.sin(x / 34 - t * 1.05) + 2.4 * Math.sin(x / 17 - t * 1.6 + 1)), slope = x => (bend(x + 1) - bend(x - 1)) / 2;
     const at = (i, h) => { const x = X(i), a = Math.atan(slope(x)); return [x - h * Math.sin(a), bend(x) + h * Math.cos(a)]; };
     const strand = (o, near, col, w, al) => { c.strokeStyle = col; c.lineWidth = w; c.globalAlpha = al; c.beginPath(); let pen = false;
