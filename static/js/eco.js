@@ -25,7 +25,7 @@
     c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = .8; c.beginPath(); M.slice(0, -2).forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.globalAlpha = 1; };
 
   /* ---- fish: swim in flat loops, most of them around the breaking plastic */
-  const fish = [[930, 1225, 432, 32, 23, .062, '#f0a044', '#a5622a', 0], [975, 1190, 462, 20, 18, .078, '#f8fbf9', '#4f7886', 2.2], [1005, 1275, 408, 30, 20, .056, '#ec8468', '#96513f', 4], [915, 1130, 446, 26, 16, .085, '#f6faf8', '#4f7886', 5.3],
+  const fish = [[930, 1225, 432, 32, 23, .062, '#f0a044', '#a5622a', 0], [975, 1190, 462, 20, 18, .078, '#f8fbf9', '#4f7886', 2.2], [200, 330, 420, 26, 19, .060, '#ec8468', '#96513f', 4],
     [1205, 1370, 396, 12, 22, .070, '#f0a852', '#a8672c', 1], [590, 690, 494, 8, 18, .085, '#f0a852', '#a8672c', 0]];
   const swim = ([x0, x1, y, ry, r0, v, col, edge, ph], t) => { const r = r0 * big, a = t * v * TAU * .6 + ph, x = (x0 + x1) / 2 + (x1 - x0) / 2 * Math.sin(a), d = Math.cos(a), f = Math.max(-1, Math.min(1, d * 4)), beat = Math.sin(t * 5.2 + ph) * (.35 + .65 * Math.abs(d));
     c.save(); c.translate(x, y - ry * d + 2 * Math.sin(t * .8 + ph)); c.scale(Math.abs(f) < .16 ? .16 * (f < 0 ? -1 : 1) : f, 1); c.fillStyle = col;
